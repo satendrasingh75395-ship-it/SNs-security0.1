@@ -470,7 +470,7 @@ async function loadMedia() {
     ? all
     : all.filter(x => x.type === mediaTypeFilter);
 
-  const list = $("#vaultList");
+  const list = $("vaultList");
   list.innerHTML = "";
 
   const heading = document.createElement("h3");
