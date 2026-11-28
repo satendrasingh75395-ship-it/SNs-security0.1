@@ -33,7 +33,7 @@ small,.muted{color:#eee;line-height:1.5}
 a{color:#fff}
  
 
-/* FULL SCREEN VAULT */
+
 #vaultScreen {
   position: fixed;
   inset: 0;
@@ -48,19 +48,16 @@ a{color:#fff}
   -webkit-overflow-scrolling: touch;
 }
 
-/* 4 PHOTO WIDTH x 8 ROWS LENGTH */
 .vault-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  grid-auto-rows: auto;
   gap: 5px;
   width: 100%;
 }
 
-/* PHOTO CARD */
 .vault-card {
   position: relative;
-  width: 100%;
+  min-width: 0;
   aspect-ratio: 1 / 1;
   overflow: hidden;
   border-radius: 7px;
@@ -73,16 +70,18 @@ a{color:#fff}
 .vault-card video {
   width: 100%;
   height: 100%;
-  display: block;
   object-fit: cover;
+  display: block;
 }
 
-/* HIDE CHECKBOX */
 .vault-check {
   display: none !important;
 }
 
-/* SELECTED PHOTO */
+.vault-name {
+  display: none;
+}
+
 .vault-card.selected {
   outline: 3px solid #a855f7;
   outline-offset: -3px;
@@ -93,17 +92,17 @@ a{color:#fff}
   position: absolute;
   top: 4px;
   right: 4px;
-  width: 22px;
-  height: 22px;
+  width: 23px;
+  height: 23px;
   background: #a855f7;
   color: white;
   border-radius: 50%;
   display: grid;
   place-items: center;
   font-weight: bold;
+  pointer-events: none;
 }
 
-/* SELECTION BUTTONS */
 .vault-toolbar {
   display: none;
   position: sticky;
@@ -113,11 +112,9 @@ a{color:#fff}
   gap: 8px;
   background: #21123f;
   border-radius: 10px;
+  align-items: center;
 }
-
-.vault-toolbar.active {
-  display: flex;
-}
+ 
 
 </style>
 </head>
@@ -465,9 +462,11 @@ async function permanentDeleteSelected() {
     alert("Delete Error: " + e.message);
   }
 }
-
+      
 async function loadMedia() {
   selectedVaultItems.clear();
+
+  let selectionMode = false;
 
   const all = await mediaAll();
   const filtered = mediaTypeFilter === "all"
@@ -481,6 +480,7 @@ async function loadMedia() {
   heading.textContent = "आपकी फाइलें (" + filtered.length + ")";
   list.appendChild(heading);
 
+  // PHOTO / VIDEO FILTER
   const filter = document.createElement("div");
   filter.className = "filters";
 
@@ -501,12 +501,13 @@ async function loadMedia() {
 
   list.appendChild(filter);
 
+  // SELECTION TOOLBAR
   const toolbar = document.createElement("div");
   toolbar.className = "vault-toolbar";
-  toolbar.hidden = true;
+  toolbar.style.display = "none";
 
   const count = document.createElement("span");
-  count.textContent = "0 चुनी गईं";
+  count.textContent = "0 फाइलें चुनी गईं";
 
   const removeBtn = document.createElement("button");
   removeBtn.textContent = "Gallery में वापस";
@@ -521,10 +522,30 @@ async function loadMedia() {
   toolbar.append(count, removeBtn, deleteBtn);
   list.appendChild(toolbar);
 
+  // SELECTION FUNCTIONS
   function updateSelection() {
     const n = selectedVaultItems.size;
-    toolbar.hidden = n === 0;
+
     count.textContent = n + " फाइलें चुनी गईं";
+
+    toolbar.style.display =
+      selectionMode && n > 0 ? "flex" : "none";
+
+    if (n === 0) {
+      selectionMode = false;
+    }
+  }
+
+  function toggleSelection(item, card) {
+    if (selectedVaultItems.has(item.id)) {
+      selectedVaultItems.delete(item.id);
+      card.classList.remove("selected");
+    } else {
+      selectedVaultItems.set(item.id, item);
+      card.classList.add("selected");
+    }
+
+    updateSelection();
   }
 
   if (!filtered.length) {
@@ -535,12 +556,14 @@ async function loadMedia() {
     return;
   }
 
+  // PHOTO GRID
   const grid = document.createElement("div");
   grid.className = "vault-grid";
 
   filtered.sort(
     (a, b) => (b.createdAt || 0) - (a.createdAt || 0)
   ).forEach(item => {
+
     const card = document.createElement("div");
     card.className = "vault-card";
 
@@ -560,44 +583,86 @@ async function loadMedia() {
       } else {
         preview.alt = item.name || "Photo";
         preview.loading = "lazy";
+        preview.draggable = false;
       }
 
-      preview.onclick = () => openMedia(item);
       card.appendChild(preview);
     }
 
     const name = document.createElement("span");
     name.className = "vault-name";
     name.textContent = item.name || "फाइल";
+    card.appendChild(name);
 
-    const checkLabel = document.createElement("label");
-    checkLabel.className = "vault-check";
+    // LONG PRESS TO SELECT
+    let pressTimer = null;
+    let longPressed = false;
+    let suppressClick = false;
 
-    const check = document.createElement("input");
-    check.type = "checkbox";
+    function clearPressTimer() {
+      if (pressTimer) {
+        clearTimeout(pressTimer);
+        pressTimer = null;
+      }
+    }
 
-    check.onchange = () => {
-      if (check.checked) {
-        selectedVaultItems.set(item.id, item);
-        card.classList.add("selected");
-      } else {
-        selectedVaultItems.delete(item.id);
-        card.classList.remove("selected");
+    card.addEventListener("pointerdown", (e) => {
+      if (e.pointerType === "mouse" && e.button !== 0) return;
+
+      clearPressTimer();
+      longPressed = false;
+      suppressClick = false;
+
+      pressTimer = setTimeout(() => {
+        pressTimer = null;
+        longPressed = true;
+        suppressClick = true;
+
+        selectionMode = true;
+        toggleSelection(item, card);
+
+        if (navigator.vibrate) {
+          navigator.vibrate(35);
+        }
+      }, 650);
+    });
+
+    card.addEventListener("pointerup", clearPressTimer);
+    card.addEventListener("pointerleave", clearPressTimer);
+    card.addEventListener("pointercancel", clearPressTimer);
+
+    // TAP AFTER SELECTION MODE
+    card.addEventListener("click", (e) => {
+      if (suppressClick) {
+        suppressClick = false;
+        e.preventDefault();
+        e.stopPropagation();
+        return;
       }
 
-      updateSelection();
-    };
+      if (selectionMode) {
+        e.preventDefault();
+        e.stopPropagation();
+        toggleSelection(item, card);
+        return;
+      }
 
-    const checkText = document.createElement("span");
-    checkText.textContent = "चुनें";
+      // Video controls should remain usable
+      if (e.target.closest("video")) return;
 
-    checkLabel.append(check, checkText);
-    card.append(name, checkLabel);
+      openMedia(item);
+    });
+
+    card.addEventListener("contextmenu", (e) => {
+      e.preventDefault();
+    });
+
     grid.appendChild(card);
   });
 
   list.appendChild(grid);
 }
+     
   
 function openMedia(item){
  const url=URL.createObjectURL(item.file),w=window.open("","_blank");
