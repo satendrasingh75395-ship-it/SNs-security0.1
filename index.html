@@ -595,8 +595,6 @@ async function loadMedia() {
   list.appendChild(grid);
 }
   
- });
-}
 function openMedia(item){
  const url=URL.createObjectURL(item.file),w=window.open("","_blank");
  if(!w){alert("Browser popup block कर रहा है।");URL.revokeObjectURL(url);return;}
