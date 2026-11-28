@@ -33,86 +33,90 @@ small,.muted{color:#eee;line-height:1.5}
 a{color:#fff}
  
 
-/* SNs Security Gallery */
+/* FULL SCREEN VAULT */
+#vaultScreen {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  overflow-y: auto;
+  overflow-x: hidden;
+  z-index: 9999;
+  padding: 8px;
+  box-sizing: border-box;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* 4 PHOTO WIDTH x 8 ROWS LENGTH */
 .vault-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 6px;
+  grid-auto-rows: auto;
+  gap: 5px;
   width: 100%;
-  margin-top: 12px;
 }
 
+/* PHOTO CARD */
 .vault-card {
-  min-width: 0;
-  overflow: hidden;
-  border-radius: 9px;
-  background: rgba(255,255,255,.10);
-  border: 2px solid transparent;
-  padding: 3px;
   position: relative;
-}
-
-.vault-card.selected {
-  border-color: #c534e3;
-  background: rgba(197,52,227,.18);
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  border-radius: 7px;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: pan-y;
 }
 
 .vault-card img,
 .vault-card video {
-  display: block;
   width: 100%;
-  aspect-ratio: 1 / 1;
-  object-fit: cover;
-  border-radius: 6px;
-  background: #17102c;
-}
-
-.vault-name {
+  height: 100%;
   display: block;
-  font-size: 10px;
-  line-height: 1.3;
-  margin: 4px 1px;
-  overflow-wrap: anywhere;
-  max-height: 27px;
-  overflow: hidden;
+  object-fit: cover;
 }
 
+/* HIDE CHECKBOX */
 .vault-check {
-  display: flex;
-  align-items: center;
-  justify-content: flex-start;
-  gap: 4px;
-  font-size: 11px;
-  padding: 4px 1px;
-  color: white;
-}
-
-.vault-check input {
-  width: 18px;
-  height: 18px;
-  accent-color: #c534e3;
-}
-
-.vault-toolbar {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 7px;
-  margin: 12px 0;
-  padding: 10px;
-  border-radius: 9px;
-  background: rgba(197,52,227,.16);
-}
-
-.vault-toolbar button {
-  flex: 1;
-  min-width: 120px;
-  padding: 10px 5px;
-  border-radius: 7px;
-  font-size: 12px;
-}
-
-.vault-toolbar [hidden] {
   display: none !important;
+}
+
+/* SELECTED PHOTO */
+.vault-card.selected {
+  outline: 3px solid #a855f7;
+  outline-offset: -3px;
+}
+
+.vault-card.selected::after {
+  content: "✓";
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  width: 22px;
+  height: 22px;
+  background: #a855f7;
+  color: white;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-weight: bold;
+}
+
+/* SELECTION BUTTONS */
+.vault-toolbar {
+  display: none;
+  position: sticky;
+  bottom: 0;
+  z-index: 20;
+  padding: 10px;
+  gap: 8px;
+  background: #21123f;
+  border-radius: 10px;
+}
+
+.vault-toolbar.active {
+  display: flex;
 }
 
 </style>
