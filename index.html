@@ -121,15 +121,11 @@ a{color:#fff}
 <body data-theme="purple">
 <div class="wrap">
 <header><h1>🔐 SNs Security 0.1</h1><div class="muted">आपकी निजी Photo और Video Vault</div></header>
-<div id="recaptcha-container"></div>
+
 
 <section id="loginScreen" class="panel">
 <h2>Login / Sign in</h2>
-<p class="muted">पुराने मोबाइल नंबर वाले खाते में OTP से लॉगिन करें। उसी खाते में Email जोड़ने के बाद दूसरे फोन में Email से लॉगिन कर सकते हैं।</p>
-<input id="phone" type="tel" placeholder="+91 मोबाइल नंबर" autocomplete="tel">
-<button id="sendOtpBtn">मोबाइल OTP भेजें</button>
-<input id="otp" inputmode="numeric" maxlength="6" placeholder="6 अंकों का OTP">
-<button id="verifyOtpBtn">OTP Verify करें</button>
+
 <hr>
 <input id="emailLogin" type="email" placeholder="Email ID">
 <input id="emailPassword" type="password" placeholder="Password">
@@ -268,19 +264,7 @@ $("sendOtpBtn").onclick=async()=>{
  try{
   let phone=$("phone").value.trim();if(!phone.startsWith("+"))phone="+91"+phone.replace(/\D/g,"");
   if(!/^\+[1-9]\d{7,14}$/.test(phone)){say("सही मोबाइल नंबर country code सहित डालें।");return;}
-  if(!recaptcha)recaptcha=new RecaptchaVerifier(auth,"recaptcha-container",{size:"normal"});
-  confirmationResult=await signInWithPhoneNumber(auth,phone,recaptcha);
-  say("OTP भेज दिया गया है। SMS में आया 6 अंकों का OTP डालें।");
- }catch(e){say("OTP Error: "+e.code+" "+e.message);try{await recaptcha?.render();}catch(_){}}
-};
-$("verifyOtpBtn").onclick=async()=>{
- try{const code=$("otp").value.trim();if(!confirmationResult||!/^\d{6}$/.test(code)){say("पहले OTP भेजें और 6 अंक डालें।");return;}await confirmationResult.confirm(code);say("OTP सफल।");}
- catch(e){say("OTP Verify Error: "+e.code+" "+e.message);}
-};
-$("emailLoginBtn").onclick=async()=>{
- try{const email=$("emailLogin").value.trim(),password=$("emailPassword").value;if(!email||!password){say("Email और Password डालें।");return;}await signInWithEmailAndPassword(auth,email,password);}
- catch(e){say("Email Login Error: "+e.code+" "+e.message);}
-};
+  
 $("googleLoginBtn").onclick=async()=>{try{await signInWithRedirect(auth,new GoogleAuthProvider());}catch(e){say("Google Login Error: "+e.code+" "+e.message);}};
 $("googleLinkBtn").onclick=async()=>{try{if(!auth.currentUser){say("पहले पुराने OTP खाते में Login करें।");return;}await linkWithRedirect(auth.currentUser,new GoogleAuthProvider());}catch(e){say("Google account जोड़ने में समस्या: "+e.code+" "+e.message);}};
 $("pinActionBtn").onclick=async()=>{
@@ -311,17 +295,7 @@ $("emailLinkBtn").onclick=async()=>{
  try{
   const user=auth.currentUser;if(!user)throw new Error("पहले पुराने OTP खाते में Login करें।");
   if(user.email){alert("इस खाते में Email पहले से जुड़ी है: "+user.email);return;}
-  const email=prompt("अपनी Email ID डालें:");if(!email)return;
-  const password=prompt("इस Email के लिए नया Password बनाएँ (कम से कम 6 अक्षर):");
-  if(!password||password.length<6){alert("कम से कम 6 अक्षर का Password डालें।");return;}
-  await linkWithCredential(user,EmailAuthProvider.credential(email.trim(),password));
-  alert("Email पुराने OTP खाते से जुड़ गई। दूसरे फोन में इसी Email और Password से Login करें।");
- }catch(e){alert("Email जोड़ने में समस्या: "+e.code+" "+e.message);}
-};
-
-async function addFiles(files,type){
- for(const file of files){await mediaAdd({name:file.name,type,file,ownerUid:currentUser.uid,createdAt:Date.now()});}
- await loadMedia();cloudSay(files.length+" फाइल Vault में सुरक्षित की गईं।");
+  
 }
 $("photoBtn").onclick=()=>{$("photoFiles").click();};
 $("videoBtn").onclick=()=>{$("videoFiles").click();};
