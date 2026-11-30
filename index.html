@@ -186,7 +186,7 @@ const firebaseConfig={
 };
 const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app),storage=getStorage(app);
 const $=id=>document.getElementById(id);
-let confirmationResult=null,recaptcha=null,currentUser=null,pinMode="setup",vaultKey=null,mediaTypeFilter="all",recoveryConfirmation=null;
+
 const say=t=>{$("status").textContent=t};
 const cloudSay=t=>{$("cloudStatus").textContent=t};
 const bytesToB64=b=>btoa(String.fromCharCode(...new Uint8Array(b)));
@@ -260,12 +260,12 @@ onAuthStateChanged(auth,async user=>{
  else{showOnly("loginScreen");}
 });
 
-$("sendOtpBtn").onclick=async()=>{
+
  try{
   let phone=$("phone").value.trim();if(!phone.startsWith("+"))phone="+91"+phone.replace(/\D/g,"");
   if(!/^\+[1-9]\d{7,14}$/.test(phone)){say("सही मोबाइल नंबर country code सहित डालें।");return;}
   
-$("googleLoginBtn").onclick=async()=>{try{await signInWithRedirect(auth,new GoogleAuthProvider());}catch(e){say("Google Login Error: "+e.code+" "+e.message);}};
+try{await signInWithRedirect(auth,new GoogleAuthProvider());}catch(e){say("Google Login Error: "+e.code+" "+e.message);}};
 $("googleLinkBtn").onclick=async()=>{try{if(!auth.currentUser){say("पहले पुराने OTP खाते में Login करें।");return;}await linkWithRedirect(auth.currentUser,new GoogleAuthProvider());}catch(e){say("Google account जोड़ने में समस्या: "+e.code+" "+e.message);}};
 $("pinActionBtn").onclick=async()=>{
  try{
@@ -279,7 +279,7 @@ $("pinActionBtn").onclick=async()=>{
   }
  }catch(e){$("pinStatus").textContent="PIN Error: "+e.message;}
 };
-$("pinForgotBtn").onclick=async()=>{
+
  try{
   if(!currentUser?.phoneNumber){$("pinStatus").textContent="इस खाते में मोबाइल नंबर जुड़ा नहीं है। PIN Recovery के लिए पुराने OTP खाते में लॉगिन जरूरी है।";return;}
   if(recaptcha){try{recaptcha.clear();}catch(_){}recaptcha=null;}
