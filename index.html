@@ -261,12 +261,7 @@ onAuthStateChanged(auth,async user=>{
 });
 
 
- try{
-  let phone=$("phone").value.trim();if(!phone.startsWith("+"))phone="+91"+phone.replace(/\D/g,"");
-  if(!/^\+[1-9]\d{7,14}$/.test(phone)){say("सही मोबाइल नंबर country code सहित डालें।");return;}
-  
-try{await signInWithRedirect(auth,new GoogleAuthProvider());}catch(e){say("Google Login Error: "+e.code+" "+e.message);}};
-$("googleLinkBtn").onclick=async()=>{try{if(!auth.currentUser){say("पहले पुराने OTP खाते में Login करें।");return;}await linkWithRedirect(auth.currentUser,new GoogleAuthProvider());}catch(e){say("Google account जोड़ने में समस्या: "+e.code+" "+e.message);}};
+ 
 $("pinActionBtn").onclick=async()=>{
  try{
   const p=$("pinInput").value;
@@ -285,16 +280,7 @@ $("pinActionBtn").onclick=async()=>{
   if(recaptcha){try{recaptcha.clear();}catch(_){}recaptcha=null;}
   recaptcha=new RecaptchaVerifier(auth,"recaptcha-container",{size:"normal"});
   recoveryConfirmation=await reauthenticateWithPhoneNumber(currentUser,currentUser.phoneNumber,recaptcha);
-  const code=prompt("आपके मोबाइल पर आया 6 अंकों का OTP डालें:");if(!code)return;
-  await recoveryConfirmation.confirm(code.trim());
-  pinMode="reset";$("pinHeading").textContent="नया PIN बनाएँ";$("pinHelp").textContent="OTP सत्यापित हो गया। नया 6 अंकों का PIN डालें।";$("pinConfirm").classList.remove("hidden");$("pinActionBtn").textContent="नया PIN सुरक्षित करें";$("pinForgotBtn").classList.add("hidden");$("pinStatus").textContent="";$("pinInput").value="";$("pinConfirm").value="";
- }catch(e){$("pinStatus").textContent="PIN Recovery Error: "+e.code+" "+e.message;}
-};
-
-$("emailLinkBtn").onclick=async()=>{
- try{
-  const user=auth.currentUser;if(!user)throw new Error("पहले पुराने OTP खाते में Login करें।");
-  if(user.email){alert("इस खाते में Email पहले से जुड़ी है: "+user.email);return;}
+ 
   
 }
 $("photoBtn").onclick=()=>{$("photoFiles").click();};
