@@ -303,32 +303,7 @@ $("photoFiles").onchange=async e=>{try{await addFiles([...e.target.files],"photo
 $("videoFiles").onchange=async e=>{try{await addFiles([...e.target.files],"video");}catch(x){cloudSay("फाइल सेव नहीं हुई: "+x.message);}e.target.value="";};
 
 async function mediaDelete(item) {
-  // Cloud Backup की कॉपी भी हटाएँ
-  if (item.cloudId && currentUser) {
-    const snap = await getDocs(
-      collection(db, "users", currentUser.uid, "backupFiles")
-    );
 
-    const match = snap.docs.find(
-      d => d.data().id === item.cloudId
-    );
-
-    if (match) {
-      const meta = match.data();
-
-      if (meta.path) {
-        try {
-          await deleteObject(ref(storage, meta.path));
-        } catch (e) {
-          if (e.code !== "storage/object-not-found") throw e;
-        }
-      }
-
-      await deleteDoc(
-        doc(db, "users", currentUser.uid, "backupFiles", match.id)
-      );
-    }
-  }
 
   // मोबाइल के IndexedDB Vault से हटाएँ
   const d = await openDB();
