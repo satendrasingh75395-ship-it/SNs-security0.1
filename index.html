@@ -8,708 +8,119 @@
 <title>SNs Security 0.1</title>
 <style>
 *{box-sizing:border-box}
-:root{--bg1:#17102c;--bg2:#542a91;--panel:rgba(255,255,255,.12);--accent:#c6a7ff}
-body{margin:0;min-height:100vh;background:linear-gradient(140deg,var(--bg1),var(--bg2));color:#fff;font-family:Arial,sans-serif;padding:16px}
-body[data-theme="blue"]{--bg1:#071b35;--bg2:#1764a5;--accent:#8bd2ff}
-body[data-theme="green"]{--bg1:#09251d;--bg2:#16744c;--accent:#9dffd0}
-body[data-theme="pink"]{--bg1:#351329;--bg2:#a83e78;--accent:#ffc0df}
-#recaptcha-container{max-width:304px;margin:8px auto}
-.wrap{max-width:520px;margin:0 auto}
-header{text-align:center;padding:14px 0}
-h1{font-size:26px;margin:8px 0}h2{font-size:21px;margin:8px 0 14px}
-.panel{background:var(--panel);border:1px solid #ffffff30;border-radius:18px;padding:18px;margin:12px 0;backdrop-filter:blur(8px)}
-input,button{width:100%;padding:13px;border-radius:11px;border:0;margin:7px 0;font-size:16px}
-input{background:#fff;color:#21123f}
+:root{--bg1:#17102c;--bg2:#542a91;--panel:#ffffff1c;--accent:#c6a7ff}
+body{margin:0;min-height:100vh;padding:14px;background:linear-gradient(140deg,var(--bg1),var(--bg2));color:#fff;font-family:Arial,sans-serif}
+body[data-theme=blue]{--bg1:#071b35;--bg2:#1764a5;--accent:#8bd2ff}
+body[data-theme=green]{--bg1:#09251d;--bg2:#16744c;--accent:#9dffd0}
+body[data-theme=pink]{--bg1:#351329;--bg2:#a83e78;--accent:#ffc0df}
+.wrap{max-width:560px;margin:auto}
+header{text-align:center;padding:10px}
+h1{font-size:25px;margin:8px}h2{font-size:21px}
+.panel{background:var(--panel);border:1px solid #ffffff30;border-radius:18px;padding:16px;margin:12px 0;backdrop-filter:blur(8px)}
+input,button,select{width:100%;padding:12px;border:0;border-radius:10px;margin:6px 0;font-size:16px}
+input,select{background:#fff;color:#21123f}
 button{background:var(--accent);color:#21123f;font-weight:bold;cursor:pointer}
-button.secondary{background:#ffffff20;color:white;border:1px solid #ffffff50}
+button.secondary{background:#ffffff20;color:#fff;border:1px solid #ffffff55}
 button.danger{background:#b83250;color:#fff}
-button:disabled{opacity:.5}
-small,.muted{color:#eee;line-height:1.5}
-.hidden{display:none!important}
-.item{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:10px;border-bottom:1px solid #ffffff30;word-break:break-word}
-.item button{width:auto;margin:0;padding:8px 12px}
+.hidden{display:none!important}.muted{color:#eee;line-height:1.5}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-#status{white-space:pre-wrap;background:#0002;padding:10px;border-radius:10px;margin-top:10px;min-height:24px}
-a{color:#fff}
- 
-
-
-#vaultScreen {
-  position: fixed;
-  inset: 0;
-  width: 100%;
-  height: 100vh;
-  height: 100dvh;
-  overflow-y: auto;
-  overflow-x: hidden;
-  z-index: 9999;
-  padding: 8px;
-  box-sizing: border-box;
-  -webkit-overflow-scrolling: touch;
-}
-
-.vault-grid {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 5px;
-  width: 100%;
-}
-
-.vault-card {
-  position: relative;
-  min-width: 0;
-  aspect-ratio: 1 / 1;
-  overflow: hidden;
-  border-radius: 7px;
-  user-select: none;
-  -webkit-user-select: none;
-  touch-action: pan-y;
-}
-
-.vault-card img,
-.vault-card video {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-}
-
-.vault-check {
-  display: none !important;
-}
-
-.vault-name {
-  display: none;
-}
-
-.vault-card.selected {
-  outline: 3px solid #a855f7;
-  outline-offset: -3px;
-}
-
-.vault-card.selected::after {
-  content: "✓";
-  position: absolute;
-  top: 4px;
-  right: 4px;
-  width: 23px;
-  height: 23px;
-  background: #a855f7;
-  color: white;
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-  font-weight: bold;
-  pointer-events: none;
-}
-
-.vault-toolbar {
-  display: none;
-  position: sticky;
-  bottom: 0;
-  z-index: 20;
-  padding: 10px;
-  gap: 8px;
-  background: #21123f;
-  border-radius: 10px;
-  align-items: center;
-}
- 
-
+#pinStatus,#vaultStatus{white-space:pre-wrap;padding:9px;background:#0002;border-radius:9px;min-height:20px}
+.calc-display{background:#080612;color:#fff;border-radius:14px;padding:18px 12px;text-align:right;font-size:34px;min-height:75px;overflow-wrap:anywhere}
+.calc-keys{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}
+.calc-keys button{margin:0;min-height:58px;font-size:21px}
+.calc-keys .op{background:#8d66dc;color:white}.calc-keys .wide{grid-column:span 2}
+.vault-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+.vault-card{position:relative;aspect-ratio:1;overflow:hidden;border-radius:7px;background:#0003}
+.vault-card img,.vault-card video{width:100%;height:100%;object-fit:cover;display:block}
+.vault-card.selected{outline:3px solid #c6a7ff;outline-offset:-3px}
+.vault-card.selected:after{content:"✓";position:absolute;top:4px;right:4px;background:#8d48df;color:#fff;border-radius:50%;width:23px;height:23px;display:grid;place-items:center}
+.vault-toolbar{position:sticky;bottom:5px;background:#21123f;padding:8px;border-radius:10px;display:flex;gap:6px;z-index:5}
+.vault-toolbar button{font-size:13px;padding:9px 5px}
+.file-name{font-size:11px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:3px}
 </style>
 </head>
 <body data-theme="purple">
 <div class="wrap">
-<header><h1>🔐 SNs Security 0.1</h1><div class="muted">आपकी निजी Photo और Video Vault</div></header>
+<header><h1>🔐 SNs Security 0.1</h1><div class="muted">Private Photo & Video Vault</div></header>
 
-
-<section id="loginScreen" class="panel">
-<h2>Login / Sign in</h2>
-
-<hr>
-<input id="emailLogin" type="email" placeholder="Email ID">
-<input id="emailPassword" type="password" placeholder="Password">
-<button id="emailLoginBtn" class="secondary">Email से Login करें</button>
-<button id="googleLoginBtn" class="secondary">Google से Login करें</button>
-<div id="status">पहले OTP या Email से Login करें।</div>
+<section id="pinSetup" class="panel">
+<h2>पहली बार PIN बनाएँ</h2>
+<p class="muted">6 अंकों का PIN बनाएँ। आगे Calculator में यही PIN डालकर = दबाने पर Vault खुलेगा।</p>
+<input id="newPin" type="password" inputmode="numeric" maxlength="6" placeholder="नया 6 अंकों का PIN">
+<input id="confirmPin" type="password" inputmode="numeric" maxlength="6" placeholder="PIN दोबारा डालें">
+<button id="savePinBtn">PIN सुरक्षित करें</button><div id="pinStatus"></div>
 </section>
 
-<section id="pinScreen" class="panel hidden">
-<h2 id="pinHeading">Security PIN</h2>
-<p id="pinHelp" class="muted">6 अंकों का PIN डालें।</p>
-<input id="pinInput" type="password" inputmode="numeric" maxlength="6" placeholder="6 अंकों का PIN">
-<input id="pinConfirm" class="hidden" type="password" inputmode="numeric" maxlength="6" placeholder="PIN दोबारा डालें">
-<button id="pinActionBtn">आगे बढ़ें</button>
-<button id="pinForgotBtn" class="secondary">PIN भूल गए? मोबाइल OTP से बदलें</button>
-<div id="pinStatus" class="muted"></div>
-</section>
-
-<section id="appScreen" class="hidden">
-<div class="panel">
-<h2>Dashboard</h2>
-<p id="welcome"></p><p class="muted">नई फाइलें पहले इसी फोन के IndexedDB में सेव होती हैं। दूसरे फोन पर पाने के लिए Cloud Backup चलाएँ।</p>
-<div class="grid">
-<button id="photoBtn">📷 Photo Vault</button>
-<button id="videoBtn">🎥 Video Vault</button>
-<button id="backupBtn">☁️ Cloud Backup</button>
-<button id="restoreBtn">♻️ Restore</button>
-<button id="emailLinkBtn" class="secondary">Email जोड़ें</button>
-<button id="googleLinkBtn" class="secondary">Google खाता जोड़ें</button>
-<button id="changePinBtn" class="secondary">PIN बदलें</button>
-<button id="themeBtn" class="secondary">Theme बदलें</button>
-<button id="wallpaperBtn" class="secondary">Wallpaper लगाएँ</button>
+<section id="calculator" class="panel hidden">
+<div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><strong>Calculator</strong><button id="lockBtn" class="secondary" style="width:auto;padding:8px 12px">Lock</button></div>
+<div id="calcDisplay" class="calc-display">0</div>
+<div class="calc-keys">
+<button data-key="AC" class="op">AC</button><button data-key="DEL" class="op">⌫</button><button data-key="%" class="op">%</button><button data-key="/" class="op">÷</button>
+<button data-key="7">7</button><button data-key="8">8</button><button data-key="9">9</button><button data-key="*" class="op">×</button>
+<button data-key="4">4</button><button data-key="5">5</button><button data-key="6">6</button><button data-key="-" class="op">−</button>
+<button data-key="1">1</button><button data-key="2">2</button><button data-key="3">3</button><button data-key="+" class="op">+</button>
+<button data-key="0" class="wide">0</button><button data-key=".">.</button><button data-key="=" class="op">=</button>
 </div>
+<p class="muted">Vault खोलने के लिए अपना 6 अंकों का PIN दबाएँ और = दबाएँ।</p><div id="calcStatus" class="muted"></div>
+</section>
+
+<section id="vault" class="hidden">
+<div class="panel">
+<div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><h2>🔒 आपका Vault</h2><button id="backBtn" class="secondary" style="width:auto">Calculator</button></div>
+<p class="muted">फोटो और वीडियो के अलग-अलग फोल्डर बनाएँ। चुने हुए फोल्डर में फाइलें सेव होंगी।</p>
+<div class="grid"><button id="newPhotoFolder">＋ फोटो फोल्डर</button><button id="newVideoFolder">＋ वीडियो फोल्डर</button></div>
+<select id="folderSelect"></select>
+<div class="grid"><button id="addPhoto">📷 फोटो जोड़ें</button><button id="addVideo">🎥 वीडियो जोड़ें</button></div>
 <input id="photoFiles" class="hidden" type="file" accept="image/*" multiple>
 <input id="videoFiles" class="hidden" type="file" accept="video/*" multiple>
+<div class="grid"><button id="themeBtn" class="secondary">Theme बदलें</button><button id="wallpaperBtn" class="secondary">Wallpaper लगाएँ</button></div>
 <input id="wallpaperFile" class="hidden" type="file" accept="image/*">
-<div id="vaultList"></div>
-<div id="cloudStatus" class="muted"></div>
-<button id="logoutBtn" class="danger">Logout</button>
+<div id="folderActions" class="grid"></div>
+<div id="vaultList"></div><div id="vaultStatus"></div>
+<button id="changePin" class="secondary">Calculator PIN बदलें</button>
 </div>
 </section>
 </div>
 
-<script type="module">
-import {initializeApp} from "https://www.gstatic.com/firebasejs/13.1.0/firebase-app.js";
-import {getAuth,RecaptchaVerifier,signInWithPhoneNumber,onAuthStateChanged,reauthenticateWithPhoneNumber,EmailAuthProvider,linkWithCredential,linkWithRedirect,signInWithEmailAndPassword,GoogleAuthProvider,signInWithRedirect,signOut} from "https://www.gstatic.com/firebasejs/13.1.0/firebase-auth.js";
-import {getFirestore,doc,getDoc,setDoc,collection,addDoc,getDocs,deleteDoc} from "https://www.gstatic.com/firebasejs/13.1.0/firebase-firestore.js";
-import {getStorage,ref,uploadBytes,getBytes,deleteObject} from "https://www.gstatic.com/firebasejs/13.1.0/firebase-storage.js";
-
-const firebaseConfig={
- apiKey:"AIzaSyCSrykEJCLNeUtTY__f_UMjoPUIf9JWexw",
- authDomain:"sns-security-bfcf1.firebaseapp.com",
- projectId:"sns-security-bfcf1",
- storageBucket:"sns-security-bfcf1.firebasestorage.app",
- messagingSenderId:"293163824616",
- appId:"1:293163824616:web:dd1ac75b02c48cc3eba05d",
- measurementId:"G-47L7R6JEQL"
-};
-const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app),storage=getStorage(app);
-const $=id=>document.getElementById(id);
-
-const say=t=>{$("status").textContent=t};
-const cloudSay=t=>{$("cloudStatus").textContent=t};
-const bytesToB64=b=>btoa(String.fromCharCode(...new Uint8Array(b)));
-const b64ToBytes=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
-const randomBytes=n=>crypto.getRandomValues(new Uint8Array(n));
-const makeId=()=>crypto.randomUUID();
-
-function openDB(){
- return new Promise((resolve,reject)=>{
-  const req=indexedDB.open("SNSVault",2);
-  req.onupgradeneeded=()=>{const d=req.result;if(!d.objectStoreNames.contains("media"))d.createObjectStore("media",{keyPath:"id",autoIncrement:true});if(!d.objectStoreNames.contains("settings"))d.createObjectStore("settings",{keyPath:"key"});};
-  req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);
- });
-}
-async function storeGet(store,key){
- const d=await openDB();return new Promise((res,rej)=>{const r=d.transaction(store).objectStore(store).get(key);r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error);});
-}
-async function storePut(store,value){
- const d=await openDB();return new Promise((res,rej)=>{const tx=d.transaction(store,"readwrite");tx.objectStore(store).put(value);tx.oncomplete=()=>res();tx.onerror=()=>rej(tx.error);});
-}
-async function mediaAdd(record){
- const d=await openDB();return new Promise((res,rej)=>{const r=d.transaction("media","readwrite").objectStore("media").add(record);r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error);});
-}
-async function mediaAll(){
- const d=await openDB();
- const all=await new Promise((res,rej)=>{const r=d.transaction("media").objectStore("media").getAll();r.onsuccess=()=>res(r.result||[]);r.onerror=()=>rej(r.error);});
- if(!currentUser)return [];
- // पुराने रिकॉर्ड को पहले लॉगिन किए गए पुराने खाते से जोड़ते हैं; IndexedDB को मिटाया नहीं जाता।
- const legacy=all.filter(x=>!x.ownerUid);
- if(legacy.length){await new Promise((res,rej)=>{const tx=d.transaction("media","readwrite"),store=tx.objectStore("media");legacy.forEach(x=>{x.ownerUid=currentUser.uid;store.put(x);});tx.oncomplete=()=>res();tx.onerror=()=>rej(tx.error);});}
- return all.filter(x=>x.ownerUid===currentUser.uid);
-}
-async function setLocalSetting(key,value){await storePut("settings",{key,value});}
-async function getLocalSetting(key){const x=await storeGet("settings",key);return x?.value??null;}
-
-async function hashPin(pin,salt){
- const material=await crypto.subtle.importKey("raw",new TextEncoder().encode(pin),"PBKDF2",false,["deriveBits"]);
- const bits=await crypto.subtle.deriveBits({name:"PBKDF2",salt,iterations:310000,hash:"SHA-256"},material,256);
- return new Uint8Array(bits);
-}
-async function savePin(pin){
- const salt=randomBytes(16),hash=await hashPin(pin,salt);
- await setDoc(doc(db,"users",currentUser.uid),{pinSalt:bytesToB64(salt),pinHash:bytesToB64(hash)}, {merge:true});
-}
-async function verifyPin(pin){
- const snap=await getDoc(doc(db,"users",currentUser.uid));if(!snap.exists()||!snap.data().pinSalt||!snap.data().pinHash)return false;
- const data=snap.data(),actual=await hashPin(pin,b64ToBytes(data.pinSalt));
- const expected=b64ToBytes(data.pinHash);return actual.length===expected.length&&actual.every((v,i)=>v===expected[i]);
-}
-function showOnly(screen){
- ["loginScreen","pinScreen","appScreen"].forEach(id=>$(id).classList.toggle("hidden",id!==screen));
-}
-async function preparePin(){
- const snap=await getDoc(doc(db,"users",currentUser.uid)),has=!!(snap.exists()&&snap.data().pinHash);
- pinMode=has?"unlock":"setup";
- $("pinHeading").textContent=has?"अपना Security PIN खोलें":"नया Security PIN बनाएँ";
- $("pinHelp").textContent=has?"अपना 6 अंकों का PIN डालें।":"पहली बार 6 अंकों का PIN बनाएँ।";
- $("pinConfirm").classList.toggle("hidden",has);
- $("pinActionBtn").textContent=has?"Unlock":"PIN सुरक्षित करें";
- $("pinForgotBtn").classList.toggle("hidden",!has);
- $("pinStatus").textContent="";
- showOnly("pinScreen");
-}
-async function enterApp(){
- $("welcome").textContent="लॉगिन: "+(currentUser.email||currentUser.phoneNumber||"आपका खाता");
- showOnly("appScreen");await loadMedia();
-}
-onAuthStateChanged(auth,async user=>{
- currentUser=user;
- if(user){try{await preparePin();}catch(e){say("Account Error: "+e.message);showOnly("loginScreen");}}
- else{showOnly("loginScreen");}
-});
-
-
- 
-$("pinActionBtn").onclick=async()=>{
- try{
-  const p=$("pinInput").value;
-  if(!/^\d{6}$/.test(p)){$("pinStatus").textContent="6 अंकों का PIN डालें।";return;}
-  if(pinMode==="setup"||pinMode==="reset"){
-   if(p!==$("pinConfirm").value){$("pinStatus").textContent="दोनों PIN अलग हैं।";return;}
-   await savePin(p);await enterApp();
-  }else{
-   if(await verifyPin(p))await enterApp();else $("pinStatus").textContent="गलत PIN। दोबारा कोशिश करें।";
-  }
- }catch(e){$("pinStatus").textContent="PIN Error: "+e.message;}
-};
-
- try{
-  if(!currentUser?.phoneNumber){$("pinStatus").textContent="इस खाते में मोबाइल नंबर जुड़ा नहीं है। PIN Recovery के लिए पुराने OTP खाते में लॉगिन जरूरी है।";return;}
-  if(recaptcha){try{recaptcha.clear();}catch(_){}recaptcha=null;}
-  recaptcha=new RecaptchaVerifier(auth,"recaptcha-container",{size:"normal"});
-  recoveryConfirmation=await reauthenticateWithPhoneNumber(currentUser,currentUser.phoneNumber,recaptcha);
- 
-  
-}
-$("photoBtn").onclick=()=>{$("photoFiles").click();};
-$("videoBtn").onclick=()=>{$("videoFiles").click();};
-$("photoFiles").onchange=async e=>{try{await addFiles([...e.target.files],"photo");}catch(x){cloudSay("फाइल सेव नहीं हुई: "+x.message);}e.target.value="";};
-$("videoFiles").onchange=async e=>{try{await addFiles([...e.target.files],"video");}catch(x){cloudSay("फाइल सेव नहीं हुई: "+x.message);}e.target.value="";};
-
-async function mediaDelete(item) {
-
-
-  // मोबाइल के IndexedDB Vault से हटाएँ
-  const d = await openDB();
-
-  await new Promise((resolve, reject) => {
-    const tx = d.transaction("media", "readwrite");
-    tx.objectStore("media").delete(item.id);
-    tx.oncomplete = () => resolve();
-    tx.onerror = () => reject(tx.error);
-  });
-}
-
-// हमेशा के लिए Delete करना
-async function permanentDelete(item) {
-  const ok = confirm(
-    "चेतावनी!\n\n" +
-    item.name +
-    " को मोबाइल Vault और Cloud Backup से हमेशा के लिए हटाना है?\n\n" +
-    "यह वापस नहीं आएगी।"
-  );
-
-  if (!ok) return;
-
-  const ok2 = confirm("क्या आप पक्का Permanent Delete करना चाहते हैं?");
-  if (!ok2) return;
-
-  try {
-    await mediaDelete(item);
-    await loadMedia();
-    cloudSay("फाइल Permanent Delete हो गई।");
-  } catch (e) {
-    alert("Delete Error: " + e.message);
-  }
-}
-
-
-let selectedVaultItems = new Map();
-
-async function removeSelectedFromGallery() {
-  const items = [...selectedVaultItems.values()];
-  if (!items.length) return;
-
-  if (items.some(item => !item.file)) {
-    alert("कुछ फाइलें डाउनलोड के लिए उपलब्ध नहीं हैं।");
-    return;
-  }
-
-  try {
-    for (const item of items) {
-      const url = URL.createObjectURL(item.file);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = item.name || "SNS-Photo";
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
-      setTimeout(() => URL.revokeObjectURL(url), 60000);
-    }
-
-    const ok = confirm(
-      items.length + " फाइलें डाउनलोड शुरू हुई हैं।\n\n" +
-      "क्या आपने डाउनलोड की गई फाइलें देख ली हैं?\n" +
-      "हाँ दबाने पर ये Vault और Cloud Backup से हटेंगी।"
-    );
-
-    if (!ok) return;
-
-    for (const item of items) {
-      await mediaDelete(item);
-    }
-
-    selectedVaultItems.clear();
-    await loadMedia();
-    cloudSay("चुनी गई फाइलें Vault से हटा दी गईं। Downloads में मिलेंगी।");
-
-  } catch (e) {
-    alert("Remove Error: " + e.message);
-  }
-}
-
-async function permanentDeleteSelected() {
-  const items = [...selectedVaultItems.values()];
-  if (!items.length) return;
-
-  const names = items.map(x => x.name || "फाइल").join("\n");
-
-  const ok = confirm(
-    "चेतावनी! ये फाइलें हमेशा के लिए हटेंगी:\n\n" +
-    names +
-    "\n\nमोबाइल Vault और Cloud Backup दोनों से हटाना है?"
-  );
-
-  if (!ok) return;
-
-  try {
-    for (const item of items) {
-      await mediaDelete(item);
-    }
-
-    selectedVaultItems.clear();
-    await loadMedia();
-    cloudSay("चुनी गई फाइलें Permanent Delete हो गईं।");
-
-  } catch (e) {
-    alert("Delete Error: " + e.message);
-  }
-}
-      
-async function loadMedia() {
-  selectedVaultItems.clear();
-
-  let selectionMode = false;
-
-  const all = await mediaAll();
-  const filtered = mediaTypeFilter === "all"
-    ? all
-    : all.filter(x => x.type === mediaTypeFilter);
-
-  const list = $("vaultList");
-  list.innerHTML = "";
-
-  const heading = document.createElement("h3");
-  heading.textContent = "आपकी फाइलें (" + filtered.length + ")";
-  list.appendChild(heading);
-
-  // PHOTO / VIDEO FILTER
-  const filter = document.createElement("div");
-  filter.className = "filters";
-
-  ["all", "photo", "video"].forEach(t => {
-    const b = document.createElement("button");
-    b.className = "secondary";
-    b.textContent =
-      t === "all" ? "सभी" :
-      t === "photo" ? "फोटो" : "वीडियो";
-
-    b.onclick = () => {
-      mediaTypeFilter = t;
-      loadMedia();
-    };
-
-    filter.appendChild(b);
-  });
-
-  list.appendChild(filter);
-
-  // SELECTION TOOLBAR
-  const toolbar = document.createElement("div");
-  toolbar.className = "vault-toolbar";
-  toolbar.style.display = "none";
-
-  const count = document.createElement("span");
-  count.textContent = "0 फाइलें चुनी गईं";
-
-  const removeBtn = document.createElement("button");
-  removeBtn.textContent = "Gallery में वापस";
-  removeBtn.className = "secondary";
-  removeBtn.onclick = removeSelectedFromGallery;
-
-  const deleteBtn = document.createElement("button");
-  deleteBtn.textContent = "Permanent Delete";
-  deleteBtn.className = "danger";
-  deleteBtn.onclick = permanentDeleteSelected;
-
-  toolbar.append(count, removeBtn, deleteBtn);
-  list.appendChild(toolbar);
-
-  // SELECTION FUNCTIONS
-  function updateSelection() {
-    const n = selectedVaultItems.size;
-
-    count.textContent = n + " फाइलें चुनी गईं";
-
-    toolbar.style.display =
-      selectionMode && n > 0 ? "flex" : "none";
-
-    if (n === 0) {
-      selectionMode = false;
-    }
-  }
-
-  function toggleSelection(item, card) {
-    if (selectedVaultItems.has(item.id)) {
-      selectedVaultItems.delete(item.id);
-      card.classList.remove("selected");
-    } else {
-      selectedVaultItems.set(item.id, item);
-      card.classList.add("selected");
-    }
-
-    updateSelection();
-  }
-
-  if (!filtered.length) {
-    list.insertAdjacentHTML(
-      "beforeend",
-      "<p>अभी कोई फोटो या वीडियो नहीं है।</p>"
-    );
-    return;
-  }
-
-  // PHOTO GRID
-  const grid = document.createElement("div");
-  grid.className = "vault-grid";
-
-  filtered.sort(
-    (a, b) => (b.createdAt || 0) - (a.createdAt || 0)
-  ).forEach(item => {
-
-    const card = document.createElement("div");
-    card.className = "vault-card";
-
-    if (item.file) {
-      const url = URL.createObjectURL(item.file);
-
-      const preview = document.createElement(
-        item.type === "video" ? "video" : "img"
-      );
-
-      preview.src = url;
-
-      if (item.type === "video") {
-        preview.controls = true;
-        preview.playsInline = true;
-        preview.preload = "metadata";
-      } else {
-        preview.alt = item.name || "Photo";
-        preview.loading = "lazy";
-        preview.draggable = false;
-      }
-
-      card.appendChild(preview);
-    }
-
-    const name = document.createElement("span");
-    name.className = "vault-name";
-    name.textContent = item.name || "फाइल";
-    card.appendChild(name);
-
-    // LONG PRESS TO SELECT
-    let pressTimer = null;
-    let longPressed = false;
-    let suppressClick = false;
-
-    function clearPressTimer() {
-      if (pressTimer) {
-        clearTimeout(pressTimer);
-        pressTimer = null;
-      }
-    }
-
-    card.addEventListener("pointerdown", (e) => {
-      if (e.pointerType === "mouse" && e.button !== 0) return;
-
-      clearPressTimer();
-      longPressed = false;
-      suppressClick = false;
-
-      pressTimer = setTimeout(() => {
-        pressTimer = null;
-        longPressed = true;
-        suppressClick = true;
-
-        selectionMode = true;
-        toggleSelection(item, card);
-
-        if (navigator.vibrate) {
-          navigator.vibrate(35);
-        }
-      }, 650);
-    });
-
-    card.addEventListener("pointerup", clearPressTimer);
-    card.addEventListener("pointerleave", clearPressTimer);
-    card.addEventListener("pointercancel", clearPressTimer);
-
-    // TAP AFTER SELECTION MODE
-    card.addEventListener("click", (e) => {
-      if (suppressClick) {
-        suppressClick = false;
-        e.preventDefault();
-        e.stopPropagation();
-        return;
-      }
-
-      if (selectionMode) {
-        e.preventDefault();
-        e.stopPropagation();
-        toggleSelection(item, card);
-        return;
-      }
-
-      // Video controls should remain usable
-      if (e.target.closest("video")) return;
-
-      openMedia(item);
-    });
-
-    card.addEventListener("contextmenu", (e) => {
-      e.preventDefault();
-    });
-
-    grid.appendChild(card);
-  });
-
-  list.appendChild(grid);
-}
-     
-  
-function openMedia(item){
- const url=URL.createObjectURL(item.file),w=window.open("","_blank");
- if(!w){alert("Browser popup block कर रहा है।");URL.revokeObjectURL(url);return;}
- const tag=item.type==="photo"?"img":"video";
- w.document.write(tag==="img"?`<img src="${url}" style="max-width:100%;height:auto">`:`<video src="${url}" controls autoplay style="max-width:100%;height:auto"></video>`);
- w.document.close();
-}
-$("changePinBtn").onclick=async()=>{
- const oldPin=prompt("अपना मौजूदा 6 अंकों का PIN डालें:");if(!oldPin)return;
- try{
-  if(!/^\d{6}$/.test(oldPin)||!(await verifyPin(oldPin))){alert("मौजूदा PIN गलत है।");return;}
-  pinMode="setup";$("pinHeading").textContent="PIN बदलें";$("pinHelp").textContent="नया 6 अंकों का PIN डालें।";$("pinConfirm").classList.remove("hidden");$("pinActionBtn").textContent="PIN बदलें";$("pinForgotBtn").classList.add("hidden");$("pinInput").value="";$("pinConfirm").value="";$("pinStatus").textContent="";showOnly("pinScreen");
- }catch(e){alert("PIN जाँच नहीं हो पाई: "+e.message);}
-};
-$("themeBtn").onclick=async()=>{
- const themes=["purple","blue","green","pink"],now=document.body.dataset.theme||"purple",next=themes[(themes.indexOf(now)+1)%themes.length];
- document.body.dataset.theme=next;await setLocalSetting("theme",next);cloudSay("Theme: "+next);
-};
-const savedTheme=await getLocalSetting("theme");if(savedTheme)document.body.dataset.theme=savedTheme;
-const savedWallpaper=await getLocalSetting("wallpaper");if(savedWallpaper){const wallpaperUrl=URL.createObjectURL(savedWallpaper);document.body.style.backgroundImage=`linear-gradient(#17102c88,#542a9188),url("${wallpaperUrl}")`;document.body.style.backgroundSize="cover";document.body.style.backgroundAttachment="fixed";}
-$("wallpaperBtn").onclick=()=>$("wallpaperFile").click();
-$("wallpaperFile").onchange=async e=>{
- const f=e.target.files[0];if(!f)return;await setLocalSetting("wallpaper",f);
- document.body.style.backgroundImage=`linear-gradient(#17102c99,#542a9199),url("${URL.createObjectURL(f)}")`;
- document.body.style.backgroundSize="cover";document.body.style.backgroundAttachment="fixed";cloudSay("Wallpaper इस फोन में लगाया गया।");e.target.value="";
-};
-
-async function deriveWrapKey(code,salt){
- const material=await crypto.subtle.importKey("raw",new TextEncoder().encode(code),"PBKDF2",false,["deriveKey"]);
- return crypto.subtle.deriveKey({name:"PBKDF2",salt,iterations:600000,hash:"SHA-256"},material,{name:"AES-GCM",length:256},false,["encrypt","decrypt"]);
-}
-async function getOrCreateVaultKey(){
- if(vaultKey)return vaultKey;
-const local=await getLocalSetting("vaultCryptoKey_"+currentUser.uid);if(local){vaultKey=local;return vaultKey;}
- const userRef=doc(db,"users",currentUser.uid),snap=await getDoc(userRef),data=snap.exists()?snap.data():{};
- if(data.vaultKeyWrap){
-  const code=prompt("यह Cloud Vault पहले से बना है। अपना सुरक्षित Recovery Code डालें:");
-  if(!code)throw new Error("Recovery Code आवश्यक है।");
-  try{
-   const salt=b64ToBytes(data.vaultKeySalt),iv=b64ToBytes(data.vaultKeyIv),wrapKey=await deriveWrapKey(code.trim(),salt);
-   const raw=await crypto.subtle.decrypt({name:"AES-GCM",iv},wrapKey,b64ToBytes(data.vaultKeyWrap));
-   vaultKey=await crypto.subtle.importKey("raw",raw,{name:"AES-GCM"},true,["encrypt","decrypt"]);
-   await setLocalSetting("vaultCryptoKey",vaultKey);return vaultKey;
-  }catch(_){throw new Error("Recovery Code गलत है।");}
- }
- const raw=randomBytes(32);vaultKey=await crypto.subtle.importKey("raw",raw,{name:"AES-GCM"},true,["encrypt","decrypt"]);
- const code=bytesToB64(randomBytes(24)).replace(/\+/g,"-").replace(/\//g,"_").replace(/=/g,"");
- const salt=randomBytes(16),iv=randomBytes(12),wrapKey=await deriveWrapKey(code,salt);
- const wrapped=await crypto.subtle.encrypt({name:"AES-GCM",iv},wrapKey,raw);
- await setDoc(userRef,{vaultKeyWrap:bytesToB64(wrapped),vaultKeySalt:bytesToB64(salt),vaultKeyIv:bytesToB64(iv),vaultKeyVersion:1},{merge:true});
- await setLocalSetting("vaultCryptoKey",vaultKey);
- alert("आपका नया Recovery Code:\n\n"+code+"\n\nइसे कागज पर लिखकर सुरक्षित रखें। यह कोड खोने पर Cloud Backup की फाइलें वापस नहीं खुलेंगी। इसे किसी से साझा न करें।");
- return vaultKey;
-}
-async function encryptFile(file,key){
- const iv=randomBytes(12),plain=await file.arrayBuffer(),cipher=await crypto.subtle.encrypt({name:"AES-GCM",iv},key,plain);
- return {cipher,iv:bytesToB64(iv)};
-}
-async function decryptFile(cipher,iv,key){
- return await crypto.subtle.decrypt({name:"AES-GCM",iv:b64ToBytes(iv)},key,cipher);
-}
-$("backupBtn").onclick=async()=>{
- try{
-  if(!currentUser)throw new Error("पहले Login करें।");
-  cloudSay("Cloud Backup चल रहा है…");const key=await getOrCreateVaultKey(),items=await mediaAll();
-  if(!items.length){cloudSay("Backup के लिए पहले Photo या Video Vault में फाइल जोड़ें।");return;}
-  let count=0;
-  for(const item of items){
-   if(item.cloudId)continue;
-   const file=item.file;if(!file)continue;
-   const enc=await encryptFile(file,key),id=makeId(),path=`users/${currentUser.uid}/backup/${id}.bin`;
-   await uploadBytes(ref(storage,path),enc.cipher,{contentType:"application/octet-stream"});
-   await addDoc(collection(db,"users",currentUser.uid,"backupFiles"),{id,path,name:item.name,type:item.type,mime:file.type||"application/octet-stream",iv:enc.iv,size:file.size,createdAt:Date.now()});
-   item.cloudId=id;const d=await openDB();await new Promise((res,rej)=>{const r=d.transaction("media","readwrite").objectStore("media").put(item);r.onsuccess=()=>res();r.onerror=()=>rej(r.error);});
-   count++;
-  }
-  cloudSay("Backup पूरा हुआ। नई अपलोड की गई फाइलें: "+count);
- }catch(e){cloudSay("Backup Error: "+e.code+" "+e.message);}
-};
-$("restoreBtn").onclick=async()=>{
- try{
-  if(!currentUser)throw new Error("पहले Login करें।");
-  cloudSay("Cloud Restore चल रहा है…");const key=await getOrCreateVaultKey();
-  const snap=await getDocs(collection(db,"users",currentUser.uid,"backupFiles")),local=await mediaAll();
-  const known=new Set(local.map(x=>x.cloudId).filter(Boolean));let count=0;
-  for(const d of snap.docs){
-   const meta=d.data();if(known.has(meta.id))continue;
-   const bytes=await getBytes(ref(storage,meta.path),500*1024*1024),plain=await decryptFile(bytes,meta.iv,key);
-   const blob=new Blob([plain],{type:meta.mime||"application/octet-stream"});
-   await mediaAdd({name:meta.name,type:meta.type,file:blob,ownerUid:currentUser.uid,createdAt:meta.createdAt||Date.now(),cloudId:meta.id});count++;
-  }
-  await loadMedia();cloudSay("Restore पूरा हुआ। नई फाइलें: "+count);
- }catch(e){cloudSay("Restore Error: "+e.code+" "+e.message);}
-};
-$("logoutBtn").onclick=async()=>{await signOut(auth);vaultKey=null;};
-</script>
-
 <script>
-if ("serviceWorker" in navigator) {
-  window.addEventListener("load", () => {
-    navigator.serviceWorker.register(
-      "/SNs-security0.1/service-worker.js"
-    ).then((registration) => {
-      console.log("SNs Security Service Worker चालू है");
-    }).catch((error) => {
-      console.error("Service Worker Error:", error);
-    });
-  });
-}
+const $=id=>document.getElementById(id);
+let pinHash=null,pinSalt=null,calcValue="",folders=[],selectedFolder="all",selectedItems=new Map(),selectionMode=false;
+const enc=new TextEncoder();
+function show(which){$("pinSetup").classList.toggle("hidden",which!=="setup");$("calculator").classList.toggle("hidden",which!=="calc");$("vault").classList.toggle("hidden",which!=="vault");}
+function random(n){return crypto.getRandomValues(new Uint8Array(n));}
+function toB64(b){return btoa(String.fromCharCode(...b));}
+function fromB64(s){return Uint8Array.from(atob(s),c=>c.charCodeAt(0));}
+function openDB(){return new Promise((resolve,reject)=>{const r=indexedDB.open("SNSVaultLocal",1);r.onupgradeneeded=()=>{const d=r.result;if(!d.objectStoreNames.contains("media"))d.createObjectStore("media",{keyPath:"id",autoIncrement:true});if(!d.objectStoreNames.contains("settings"))d.createObjectStore("settings",{keyPath:"key"});if(!d.objectStoreNames.contains("folders"))d.createObjectStore("folders",{keyPath:"id"});};r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error);});}
+async function get(store,key){const d=await openDB();return new Promise((res,rej)=>{const r=d.transaction(store).objectStore(store).get(key);r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error);});}
+async function all(store){const d=await openDB();return new Promise((res,rej)=>{const r=d.transaction(store).objectStore(store).getAll();r.onsuccess=()=>res(r.result||[]);r.onerror=()=>rej(r.error);});}
+async function put(store,value){const d=await openDB();return new Promise((res,rej)=>{const tx=d.transaction(store,"readwrite");tx.objectStore(store).put(value);tx.oncomplete=()=>res();tx.onerror=()=>rej(tx.error);});}
+async function add(store,value){const d=await openDB();return new Promise((res,rej)=>{const r=d.transaction(store,"readwrite").objectStore(store).add(value);r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error);});}
+async function del(store,key){const d=await openDB();return new Promise((res,rej)=>{const tx=d.transaction(store,"readwrite");tx.objectStore(store).delete(key);tx.oncomplete=()=>res();tx.onerror=()=>rej(tx.error);});}
+async function hash(pin,salt){const key=await crypto.subtle.importKey("raw",enc.encode(pin),"PBKDF2",false,["deriveBits"]);return new Uint8Array(await crypto.subtle.deriveBits({name:"PBKDF2",salt,iterations:310000,hash:"SHA-256"},key,256));}
+async function saveNewPin(p){pinSalt=random(16);pinHash=await hash(p,pinSalt);await put("settings",{key:"pinSalt",value:toB64(pinSalt)});await put("settings",{key:"pinHash",value:toB64(pinHash)});}
+async function checkPin(p){const s=await get("settings","pinSalt"),h=await get("settings","pinHash");if(!s||!h)return false;const actual=await hash(p,fromB64(s.value)),expected=fromB64(h.value);return actual.length===expected.length&&actual.every((v,i)=>v===expected[i]);}
+async function init(){const p=await get("settings","pinHash");if(p)show("calc");else show("setup");const theme=await get("settings","theme");if(theme)document.body.dataset.theme=theme.value;const wallpaper=await get("settings","wallpaper");if(wallpaper){const u=URL.createObjectURL(wallpaper.value);document.body.style.backgroundImage=`linear-gradient(#17102c88,#542a9188),url("${u}")`;document.body.style.backgroundSize="cover";document.body.style.backgroundAttachment="fixed";}}
+$("savePinBtn").onclick=async()=>{const a=$("newPin").value,b=$("confirmPin").value;if(!/^\d{6}$/.test(a)){ $("pinStatus").textContent="6 अंकों का PIN डालें।";return;}if(a!==b){$("pinStatus").textContent="दोनों PIN एक जैसे नहीं हैं।";return;}await saveNewPin(a);$("newPin").value=$("confirmPin").value="";calcValue="";drawCalc();show("calc");};
+function drawCalc(){$("calcDisplay").textContent=calcValue||"0";}
+function calculate(expr){if(!/^[0-9+*/%.() -]+$/.test(expr))throw Error("गलत गणना");const tokens=expr.match(/(?:\d+\.?\d*|\.\d+|[()+\-*/%])/g);if(!tokens||tokens.join("")!==expr.replace(/\s/g,""))throw Error("गलत गणना");let p=0;function primary(){let t=tokens[p++];if(t==="("){let v=addSub();if(tokens[p++]!==")")throw Error("Bracket error");return v;}if(t==="-")return-primary();if(t==="+")return primary();return Number(t);}function mul(){let v=primary();while(["*","/","%"].includes(tokens[p])){let o=tokens[p++],b=primary();v=o==="*"?v*b:o==="/"?v/b:v%b;}return v;}function addSub(){let v=mul();while(["+","-"].includes(tokens[p])){let o=tokens[p++],b=mul();v=o==="+"?v+b:v-b;}return v;}const v=addSub();if(p!==tokens.length||!Number.isFinite(v))throw Error("गणना संभव नहीं");return String(Number(v.toFixed(8)));}
+document.querySelectorAll("[data-key]").forEach(b=>b.onclick=async()=>{const k=b.dataset.key;if(k==="AC")calcValue="";else if(k==="DEL")calcValue=calcValue.slice(0,-1);else if(k==="="){if(/^\d{6}$/.test(calcValue)&&await checkPin(calcValue)){calcValue="";show("vault");await loadFolders();await loadMedia();}else{try{calcValue=calculate(calcValue);$("calcStatus").textContent="";}catch(e){$("calcStatus").textContent=/^\d{6}$/.test(calcValue)?"गलत PIN":e.message;calcValue="";}}}else if(calcValue.length<40)calcValue+=k;drawCalc();});
+$("lockBtn").onclick=()=>{calcValue="";drawCalc();show("calc");};$("backBtn").onclick=()=>{calcValue="";drawCalc();show("calc");};
+async function loadFolders(){folders=await all("folders");if(!folders.length){for(const f of [{id:"photo-default",name:"मेरी Photos",type:"photo"},{id:"video-default",name:"मेरे Videos",type:"video"}])await put("folders",f);folders=await all("folders");}const s=$("folderSelect");s.innerHTML='<option value="all">सभी फोल्डर</option>';folders.forEach(f=>{const o=document.createElement("option");o.value=f.id;o.textContent=(f.type==="photo"?"📷 ":"🎥 ")+f.name;s.append(o);});s.value=folders.some(f=>f.id===selectedFolder)?selectedFolder:"all";}
+async function makeFolder(type){const name=prompt(type==="photo"?"फोटो फोल्डर का नाम:":"वीडियो फोल्डर का नाम:");if(!name?.trim())return;const id=crypto.randomUUID();await put("folders",{id,name:name.trim(),type});selectedFolder=id;await loadFolders();await loadMedia();}
+$("newPhotoFolder").onclick=()=>makeFolder("photo");$("newVideoFolder").onclick=()=>makeFolder("video");
+$("folderSelect").onchange=async()=>{selectedFolder=$("folderSelect").value;await loadMedia();};
+async function addFiles(files,type){let f=folders.find(x=>x.id===selectedFolder);if(!f||f.type!==type){f=folders.find(x=>x.type===type);if(!f){await makeFolder(type);f=folders.find(x=>x.id===selectedFolder);}if(!f)return;selectedFolder=f.id;$("folderSelect").value=f.id;}for(const file of files)await add("media",{name:file.name,type,file,folderId:f.id,createdAt:Date.now()});await loadMedia();$("vaultStatus").textContent=files.length+" फाइलें सेव हुईं।";}
+$("addPhoto").onclick=()=>{$("photoFiles").click();};$("addVideo").onclick=()=>{$("videoFiles").click();};
+$("photoFiles").onchange=e=>{addFiles([...e.target.files],"photo");e.target.value="";};$("videoFiles").onchange=e=>{addFiles([...e.target.files],"video");e.target.value="";};
+async function loadMedia(){selectedItems.clear();selectionMode=false;const allMedia=await all("media"),items=allMedia.filter(x=>selectedFolder==="all"||x.folderId===selectedFolder),list=$("vaultList");list.innerHTML="";const folder=folders.find(x=>x.id===selectedFolder);const h=document.createElement("h3");h.textContent=(folder?folder.name:"सभी फोल्डर")+" ("+items.length+")";list.append(h);const actions=$("folderActions");actions.innerHTML="";if(folder){const rename=document.createElement("button");rename.textContent="नाम बदलें";rename.className="secondary";rename.onclick=async()=>{const n=prompt("नया नाम:",folder.name);if(n?.trim()){folder.name=n.trim();await put("folders",folder);await loadFolders();await loadMedia();}};const removeFolder=document.createElement("button");removeFolder.textContent="फोल्डर हटाएँ";removeFolder.className="danger";removeFolder.onclick=async()=>{if(allMedia.some(x=>x.folderId===folder.id)){alert("पहले फोल्डर की फाइलें हटाएँ।");return;}if(confirm("यह खाली फोल्डर हटाएँ?")){await del("folders",folder.id);selectedFolder="all";await loadFolders();await loadMedia();}};actions.append(rename,removeFolder);}
+if(!items.length){list.insertAdjacentHTML("beforeend","<p>इस फोल्डर में अभी कोई फाइल नहीं है।</p>");return;}const bar=document.createElement("div");bar.className="vault-toolbar hidden";const count=document.createElement("span");count.textContent="0 चुनी";const download=document.createElement("button");download.textContent="डाउनलोड";download.className="secondary";download.onclick=()=>{for(const x of selectedItems.values()){const u=URL.createObjectURL(x.file),a=document.createElement("a");a.href=u;a.download=x.name;a.click();setTimeout(()=>URL.revokeObjectURL(u),60000);}};const remove=document.createElement("button");remove.textContent="Delete";remove.className="danger";remove.onclick=async()=>{if(!confirm("चुनी गई फाइलें हमेशा के लिए हटाएँ?"))return;for(const x of selectedItems.values())await del("media",x.id);await loadMedia();};bar.append(count,download,remove);list.append(bar);const grid=document.createElement("div");grid.className="vault-grid";items.sort((a,b)=>b.createdAt-a.createdAt).forEach(item=>{const card=document.createElement("div");card.className="vault-card";const url=URL.createObjectURL(item.file),el=document.createElement(item.type==="video"?"video":"img");el.src=url;if(item.type==="video"){el.controls=true;el.playsInline=true;}else el.loading="lazy";card.append(el);let timer=null,suppress=false;card.onpointerdown=e=>{if(e.target.closest("video"))return;suppress=false;timer=setTimeout(()=>{selectionMode=true;suppress=true;selectedItems.set(item.id,item);card.classList.add("selected");bar.classList.remove("hidden");count.textContent=selectedItems.size+" चुनी";if(navigator.vibrate)navigator.vibrate(30);},600);};["pointerup","pointerleave","pointercancel"].forEach(ev=>card.addEventListener(ev,()=>clearTimeout(timer)));card.onclick=e=>{if(e.target.closest("video"))return;if(suppress){e.preventDefault();return;}if(selectionMode){if(selectedItems.has(item.id)){selectedItems.delete(item.id);card.classList.remove("selected");}else{selectedItems.set(item.id,item);card.classList.add("selected");}count.textContent=selectedItems.size+" चुनी";if(!selectedItems.size){selectionMode=false;bar.classList.add("hidden");}}else{const w=window.open("","_blank");if(w){w.document.write(item.type==="video"?`<video src="${url}" controls autoplay style="max-width:100%"></video>`:`<img src="${url}" style="max-width:100%">`);w.document.close();}}};const n=document.createElement("div");n.className="file-name";n.textContent=item.name;card.append(n);grid.append(card);});list.append(grid);}
+$("themeBtn").onclick=async()=>{const ts=["purple","blue","green","pink"],n=ts[(ts.indexOf(document.body.dataset.theme)+1)%ts.length];document.body.dataset.theme=n;await put("settings",{key:"theme",value:n});};
+$("wallpaperBtn").onclick=()=>$("wallpaperFile").click();$("wallpaperFile").onchange=async e=>{const f=e.target.files[0];if(!f)return;await put("settings",{key:"wallpaper",value:f});const u=URL.createObjectURL(f);document.body.style.backgroundImage=`linear-gradient(#17102c88,#542a9188),url("${u}")`;document.body.style.backgroundSize="cover";document.body.style.backgroundAttachment="fixed";e.target.value="";};
+$("changePin").onclick=()=>{const a=prompt("मौजूदा 6 अंकों का PIN डालें:");if(!a)return;checkPin(a).then(ok=>{if(!ok){alert("गलत PIN");return;}const n=prompt("नया 6 अंकों का PIN डालें:");if(!/^\d{6}$/.test(n||"")){alert("सही 6 अंकों का PIN डालें।");return;}const c=prompt("नया PIN दोबारा डालें:");if(n!==c){alert("PIN मेल नहीं खाते।");return;}saveNewPin(n).then(()=>alert("PIN बदल गया।"));});};
+init();
 </script>
-
+<script>
+if("serviceWorker"in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("/SNs-security0.1/service-worker.js").catch(console.error));}
+</script>
 </body>
 </html>
- 
