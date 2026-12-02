@@ -1,5 +1,4 @@
 
-
 <!DOCTYPE html>
 <html lang="hi">
 <head>
@@ -160,7 +159,7 @@
     }
 
     .calc-sub-status {
-      font-size: 0.75rem;
+      font-size: 0.78rem;
       color: #38bdf8;
       min-height: 16px;
       margin-bottom: 2px;
@@ -683,7 +682,7 @@
       <button class="calc-btn" data-key="1">1</button>
       <button class="calc-btn" data-key="2">2</button>
       <button class="calc-btn" data-key="3">3</button>
-      <button class="calc-btn" data-key="-">−</button>
+      <button class="calc-btn" data-key="−">−</button>
 
       <button class="calc-btn" data-key="0">0</button>
       <button class="calc-btn" data-key=".">.</button>
@@ -1150,7 +1149,6 @@
     return bufToBase64(bits);
   }
 
-  // Fallback check if an older version stored SHA-256(salt + pin) or SHA-256(pin + salt) in hex/base64
   async function checkLegacyPinFormats(pin, storedSalt, storedHash) {
     if (!storedSalt || !storedHash) return false;
     const candidates = [
@@ -1358,7 +1356,84 @@
     document.getElementById('iconHome').style.display = 'block';
     document.getElementById('iconGear').style.display = 'none';
     calcExpression = '';
+    document.getElementById('calcSubStatus').textContent = '';
     document.getElementById('calcDisplay').textContent = '0';
+  }
+
+  /* ==========================================================================
+     CSP-SAFE MATHEMATICAL EXPRESSION PARSER (NO eval / NO new Function)
+     ========================================================================== */
+  function evaluateSafeMath(expr) {
+    const clean = expr
+      .replace(/×/g, '*')
+      .replace(/÷/g, '/')
+      .replace(/−/g, '-')
+      .replace(/\s+/g, '');
+
+    if (!clean || !/^[0-9+\-*/.]+$/.test(clean)) return 'Error';
+
+    // Remove trailing operator if user pressed = right after + or -
+    const trimmed = clean.replace(/[+\-*/.]+$/, '');
+    if (!trimmed) return '0';
+
+    // Tokenize numbers (including unary +/-) and operators
+    const tokens = [];
+    let i = 0;
+    while (i < trimmed.length) {
+      const ch = trimmed[i];
+      const isUnarySign =
+        (ch === '+' || ch === '-') &&
+        (tokens.length === 0 || typeof tokens[tokens.length - 1] === 'string');
+
+      if ((ch >= '0' && ch <= '9') || ch === '.' || isUnarySign) {
+        let numStr = ch;
+        i++;
+        let dotCount = ch === '.' ? 1 : 0;
+        while (i < trimmed.length && ((trimmed[i] >= '0' && trimmed[i] <= '9') || trimmed[i] === '.')) {
+          if (trimmed[i] === '.') dotCount++;
+          if (dotCount > 1) return 'Error';
+          numStr += trimmed[i];
+          i++;
+        }
+        const parsed = parseFloat(numStr);
+        if (Number.isNaN(parsed)) return 'Error';
+        tokens.push(parsed);
+      } else if (ch === '+' || ch === '-' || ch === '*' || ch === '/') {
+        tokens.push(ch);
+        i++;
+      } else {
+        return 'Error';
+      }
+    }
+
+    if (tokens.length === 0 || typeof tokens[tokens.length - 1] === 'string') return 'Error';
+
+    // Pass 1: Multiplication & Division
+    const pass1 = [tokens[0]];
+    for (let j = 1; j < tokens.length; j += 2) {
+      const op = tokens[j];
+      const nextVal = tokens[j + 1];
+      if (op === '*') {
+        pass1[pass1.length - 1] = pass1[pass1.length - 1] * nextVal;
+      } else if (op === '/') {
+        if (nextVal === 0) return 'Cannot ÷ 0';
+        pass1[pass1.length - 1] = pass1[pass1.length - 1] / nextVal;
+      } else {
+        pass1.push(op, nextVal);
+      }
+    }
+
+    // Pass 2: Addition & Subtraction
+    let result = pass1[0];
+    for (let j = 1; j < pass1.length; j += 2) {
+      const op = pass1[j];
+      const nextVal = pass1[j + 1];
+      if (op === '+') result += nextVal;
+      else if (op === '-') result -= nextVal;
+    }
+
+    if (!Number.isFinite(result)) return 'Error';
+    return String(Math.round(result * 1e10) / 1e10);
   }
 
   /* ==========================================================================
@@ -1388,12 +1463,10 @@
     document.getElementById('forgotConfirmPinInput').value = '';
 
     if (!wrappedPass) {
-      // Master Password not set yet (e.g., upgrading from old app) -> allow direct PIN reset
       verifyGroup.style.display = 'none';
       infoText.textContent =
         'आपका Master Password अभी सेट नहीं हुआ है। आप सीधे नया 6-Digit PIN सेट कर सकते हैं—आपका पुराना डेटा सुरक्षित रहेगा।';
     } else {
-      // Master Password is set -> require Master Password or Recovery Key to reset PIN
       verifyGroup.style.display = 'flex';
       infoText.textContent =
         'सुरक्षा के लिए नया 6-Digit PIN सेट करने से पहले अपना Vault Master Password या Recovery Key दर्ज करें।';
@@ -1457,18 +1530,6 @@
     }
   }
 
-  function evaluateSafeMath(expr) {
-    const normalized = expr.replace(/×/g, '*').replace(/÷/g, '/').replace(/−/g, '-');
-    if (!/^[0-9+\-*/.() ]+$/.test(normalized)) return 'Error';
-    try {
-      const result = Function('"use strict"; return (' + normalized + ')')();
-      if (!Number.isFinite(result)) return 'Error';
-      return String(Math.round(result * 1e8) / 1e8);
-    } catch {
-      return 'Error';
-    }
-  }
-
   async function handleCalculatorKey(key) {
     const display = document.getElementById('calcDisplay');
     const subStatus = document.getElementById('calcSubStatus');
@@ -1487,6 +1548,18 @@
     }
 
     if (key === '=') {
+      if (!calcExpression) return;
+
+      // If expression contains math operators (+, −, ×, ÷), ALWAYS calculate normally like a real calculator!
+      const hasOperator = /[+−×÷]/.test(calcExpression);
+      if (hasOperator) {
+        subStatus.textContent = calcExpression + ' =';
+        const ans = evaluateSafeMath(calcExpression);
+        display.textContent = ans;
+        calcExpression = ans === 'Error' || ans === 'Cannot ÷ 0' ? '' : ans;
+        return;
+      }
+
       const now = Date.now();
       if (now < lockUntilTimestamp) {
         const secs = Math.ceil((lockUntilTimestamp - now) / 1000);
@@ -1494,9 +1567,10 @@
         return;
       }
 
+      // 1. First-time 6-Digit PIN Setup Flow (only if pure 6 digits entered)
       if (isSettingNewPin) {
         if (!/^\d{6}$/.test(calcExpression)) {
-          showToast('कृपया ठीक 6 अंकों (0-9) का नया PIN डालें');
+          showToast('नया PIN सेट करने के लिए ठीक 6 अंक (0-9) डालें, या हिसाब के लिए + − × ÷ उपयोग करें');
           return;
         }
         if (!tempNewPin) {
@@ -1532,6 +1606,7 @@
         }
       }
 
+      // 2. Unlock attempt if pure 6 digits entered
       if (/^\d{6}$/.test(calcExpression)) {
         const storedSalt = await dbGetSetting('pinSalt');
         const storedHash = await dbGetSetting('pinHash');
@@ -1542,7 +1617,6 @@
           if (candidateHash === storedHash) isValid = true;
         } catch (_) {}
 
-        // Also check common legacy SHA-256 formats and seamlessly upgrade hash if matched
         if (!isValid && (await checkLegacyPinFormats(calcExpression, storedSalt, storedHash))) {
           isValid = true;
           const upgradedSalt = bufToBase64(getRandomBytes(16));
@@ -1573,15 +1647,30 @@
         }
       }
 
-      if (calcExpression) {
-        const ans = evaluateSafeMath(calcExpression);
-        display.textContent = ans;
-        calcExpression = ans === 'Error' ? '' : ans;
-      }
+      // 3. Any other number without operator stays cleanly on display
+      display.textContent = calcExpression;
       return;
     }
 
-    if (calcExpression.length >= 18) return;
+    // Prevent consecutive duplicate operators like ++ or ×÷
+    const operators = ['+', '−', '×', '÷'];
+    if (operators.includes(key)) {
+      if (calcExpression === '') {
+        if (key === '−') {
+          calcExpression = '−';
+          display.textContent = calcExpression;
+        }
+        return;
+      }
+      const lastChar = calcExpression.slice(-1);
+      if (operators.includes(lastChar)) {
+        calcExpression = calcExpression.slice(0, -1) + key;
+        display.textContent = calcExpression;
+        return;
+      }
+    }
+
+    if (calcExpression.length >= 22) return;
     calcExpression += key;
     display.textContent = calcExpression;
   }
@@ -2492,7 +2581,6 @@
       btn.addEventListener('click', () => handleCalculatorKey(btn.getAttribute('data-key')));
     });
 
-    // Forgot PIN events
     document.getElementById('btnForgotPinTrigger').onclick = openForgotPinDialog;
     document.getElementById('closeForgotPinModal').onclick = () =>
       document.getElementById('forgotPinModal').classList.remove('active');
@@ -2503,6 +2591,7 @@
         openSettingsDialog('security');
       } else {
         calcExpression = '';
+        document.getElementById('calcSubStatus').textContent = '';
         document.getElementById('calcDisplay').textContent = '0';
       }
     };
@@ -2623,6 +2712,7 @@
 </script>
 </body>
 </html>
+
 
 
 
