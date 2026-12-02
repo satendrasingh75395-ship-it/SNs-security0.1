@@ -1,3 +1,5 @@
+
+
 <!DOCTYPE html>
 <html lang="hi">
 <head>
@@ -41,7 +43,6 @@
       background-position: center;
     }
 
-    /* Main App Frame matching Reference Image */
     .app-shell {
       width: 100%;
       max-width: 430px;
@@ -64,7 +65,6 @@
       }
     }
 
-    /* Top Header */
     .top-bar {
       display: flex;
       align-items: center;
@@ -123,13 +123,26 @@
       background: linear-gradient(180deg, rgba(67, 24, 138, 0.7) 0%, rgba(35, 12, 82, 0.85) 100%);
       border: 1px solid rgba(168, 85, 247, 0.45);
       border-radius: 16px;
-      padding: 12px 10px;
+      padding: 10px 10px;
       text-align: center;
-      font-size: 0.98rem;
+      font-size: 0.96rem;
       font-weight: 500;
       line-height: 1.35;
       color: #f8fafc;
       margin-bottom: 10px;
+      position: relative;
+    }
+
+    .forgot-pin-link {
+      display: inline-block;
+      margin-top: 5px;
+      font-size: 0.78rem;
+      color: #38bdf8;
+      text-decoration: underline;
+      cursor: pointer;
+      background: none;
+      border: none;
+      font-weight: 600;
     }
 
     .calc-display-box {
@@ -291,47 +304,16 @@
       font-weight: 500;
     }
 
-    /* Tile Colors matching Reference Image */
-    .t-photo {
-      background: linear-gradient(180deg, #1d4ed8 0%, #1e3a8a 100%);
-      border-color: #60a5fa;
-    }
-    .t-video {
-      background: linear-gradient(180deg, #6d28d9 0%, #4c1d95 100%);
-      border-color: #c084fc;
-    }
-    .t-studio {
-      background: linear-gradient(180deg, #0d9488 0%, #115e59 100%);
-      border-color: #2dd4bf;
-    }
-    .t-backup {
-      background: linear-gradient(180deg, #ea580c 0%, #9a3412 100%);
-      border-color: #fb923c;
-    }
-    .t-restore {
-      background: linear-gradient(180deg, #2563eb 0%, #1d4ed8 100%);
-      border-color: #60a5fa;
-    }
-    .t-security {
-      background: linear-gradient(180deg, #5b21b6 0%, #3b0764 100%);
-      border-color: #a855f7;
-    }
-    .t-recovery {
-      background: linear-gradient(180deg, #4338ca 0%, #312e81 100%);
-      border-color: #818cf8;
-    }
-    .t-pin {
-      background: linear-gradient(180deg, #059669 0%, #065f46 100%);
-      border-color: #34d399;
-    }
-    .t-theme {
-      background: linear-gradient(180deg, #6d28d9 0%, #4c1d95 100%);
-      border-color: #c084fc;
-    }
-    .t-wallpaper {
-      background: linear-gradient(180deg, #2563eb 0%, #1e40af 100%);
-      border-color: #60a5fa;
-    }
+    .t-photo { background: linear-gradient(180deg, #1d4ed8 0%, #1e3a8a 100%); border-color: #60a5fa; }
+    .t-video { background: linear-gradient(180deg, #6d28d9 0%, #4c1d95 100%); border-color: #c084fc; }
+    .t-studio { background: linear-gradient(180deg, #0d9488 0%, #115e59 100%); border-color: #2dd4bf; }
+    .t-backup { background: linear-gradient(180deg, #ea580c 0%, #9a3412 100%); border-color: #fb923c; }
+    .t-restore { background: linear-gradient(180deg, #2563eb 0%, #1d4ed8 100%); border-color: #60a5fa; }
+    .t-security { background: linear-gradient(180deg, #5b21b6 0%, #3b0764 100%); border-color: #a855f7; }
+    .t-recovery { background: linear-gradient(180deg, #4338ca 0%, #312e81 100%); border-color: #818cf8; }
+    .t-pin { background: linear-gradient(180deg, #059669 0%, #065f46 100%); border-color: #34d399; }
+    .t-theme { background: linear-gradient(180deg, #6d28d9 0%, #4c1d95 100%); border-color: #c084fc; }
+    .t-wallpaper { background: linear-gradient(180deg, #2563eb 0%, #1e40af 100%); border-color: #60a5fa; }
 
     .logout-btn {
       width: 100%;
@@ -511,7 +493,6 @@
       line-height: 1.5;
     }
 
-    /* Media Gallery Grid */
     .media-toolbar {
       display: flex;
       gap: 8px;
@@ -604,7 +585,6 @@
       object-fit: contain;
     }
 
-    /* Themes */
     body.theme-emerald {
       background: radial-gradient(circle at 50% 15%, #064e3b 0%, #022c22 70%, #01140f 100%);
     }
@@ -664,7 +644,6 @@
     </div>
 
     <button class="icon-btn" id="headerActionBtn" title="Home / Settings">
-      <!-- Home Icon for Calculator, Gear Icon for Vault -->
       <svg id="iconHome" width="26" height="26" viewBox="0 0 24 24" fill="#ffffff">
         <path d="M12 3L2 12h3v8h6v-6h2v6h6v-8h3L12 3z"/>
       </svg>
@@ -677,8 +656,11 @@
   <!-- ================= 1. CALCULATOR LOCK SCREEN ================= -->
   <div id="calculatorScreen">
     <div>
-      <div class="calc-prompt-banner" id="calcPromptText">
-        Enter your 6 Digit PIN<br/>and press =
+      <div class="calc-prompt-banner">
+        <div id="calcPromptText">
+          Enter your 6 Digit PIN<br/>and press =
+        </div>
+        <button type="button" class="forgot-pin-link" id="btnForgotPinTrigger">Forgot PIN? (PIN रीसेट करें)</button>
       </div>
 
       <div class="calc-display-box">
@@ -730,7 +712,6 @@
     </div>
 
     <div class="vault-grid">
-      <!-- Photo Vault -->
       <div class="tile-card t-photo" id="btnPhotoVault">
         <svg width="34" height="34" viewBox="0 0 24 24" fill="#67e8f9">
           <path d="M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zM8.5 13.5l2.5 3.01L14.5 12l4.5 6H5l3.5-4.5z"/>
@@ -739,7 +720,6 @@
         <div class="tile-count" id="photoCountLabel">0 Encrypted</div>
       </div>
 
-      <!-- Video Vault -->
       <div class="tile-card t-video" id="btnVideoVault">
         <svg width="34" height="34" viewBox="0 0 24 24" fill="#f472b6">
           <path d="M18 4l2 4h-3l-2-4h-2l2 4h-3l-2-4H8l2 4H7L5 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V4h-4zm-8 12.5v-6l5 3-5 3z"/>
@@ -748,7 +728,6 @@
         <div class="tile-count" id="videoCountLabel">0 Encrypted</div>
       </div>
 
-      <!-- Photo Studio -->
       <div class="tile-card t-studio" id="btnPhotoStudio">
         <svg width="34" height="34" viewBox="0 0 24 24" fill="#86efac">
           <path d="M9 2L7.17 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2h-3.17L15 2H9zm3 15c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8a3 3 0 100 6 3 3 0 000-6z"/>
@@ -756,7 +735,6 @@
         <div class="tile-title">Photo Studio</div>
       </div>
 
-      <!-- Manual Encrypted Backup -->
       <div class="tile-card t-backup" id="btnManualBackup">
         <svg width="34" height="34" viewBox="0 0 24 24" fill="#fde047">
           <path d="M19.35 10.04A7.49 7.49 0 0012 4C9.11 4 6.6 5.64 5.35 8.04A5.994 5.994 0 000 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96zM14 13v4h-4v-4H7l5-5 5 5h-3z"/>
@@ -764,7 +742,6 @@
         <div class="tile-title">Manual Backup</div>
       </div>
 
-      <!-- Restore -->
       <div class="tile-card row-tile t-restore" id="btnRestoreBackup">
         <svg width="28" height="28" viewBox="0 0 24 24" fill="#67e8f9">
           <path d="M12 4V1L8 5l4 4V6c3.31 0 6 2.69 6 6 0 1.01-.25 1.97-.7 2.8l1.46 1.46A7.93 7.93 0 0020 12c0-4.42-3.58-8-8-8zm0 14c-3.31 0-6-2.69-6-6 0-1.01.25-1.97.7-2.8L5.24 7.74A7.93 7.93 0 004 12c0 4.42 3.58 8 8 8v3l4-4-4-4v3z"/>
@@ -772,7 +749,6 @@
         <div class="tile-title">Restore</div>
       </div>
 
-      <!-- Security & Auto-Lock -->
       <div class="tile-card row-tile t-security" id="btnSecuritySettings">
         <svg width="28" height="28" viewBox="0 0 24 24" fill="#e9d5ff">
           <path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm0 10.99h7c-.53 4.12-3.28 7.79-7 8.94V12H5V6.3l7-3.11v8.8z"/>
@@ -780,7 +756,6 @@
         <div class="tile-title">सुरक्षा सेटिंग</div>
       </div>
 
-      <!-- Master Key & Recovery -->
       <div class="tile-card row-tile t-recovery" id="btnRecoveryKey">
         <svg width="28" height="28" viewBox="0 0 24 24" fill="#a5b4fc">
           <path d="M12.65 10A5.99 5.99 0 007 6c-3.31 0-6 2.69-6 6s2.69 6 6 6a5.99 5.99 0 005.65-4H17v4h4v-4h2v-4H12.65zM7 14c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2z"/>
@@ -788,7 +763,6 @@
         <div class="tile-title">Recovery Key</div>
       </div>
 
-      <!-- Change PIN -->
       <div class="tile-card row-tile t-pin" id="btnChangePin">
         <svg width="28" height="28" viewBox="0 0 24 24" fill="#ffffff">
           <path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm3 14H9v-4h1V9.5a2 2 0 114 0V11h1v4z"/>
@@ -796,7 +770,6 @@
         <div class="tile-title">PIN बदलें</div>
       </div>
 
-      <!-- Theme -->
       <div class="tile-card row-tile t-theme" id="btnTheme">
         <svg width="28" height="28" viewBox="0 0 24 24" fill="#f472b6">
           <path d="M12 3c-4.97 0-9 4.03-9 9s4.03 9 9 9c.83 0 1.5-.67 1.5-1.5 0-.39-.15-.74-.39-1.01-.23-.26-.38-.61-.38-.99 0-.83.67-1.5 1.5-1.5H16c2.76 0 5-2.24 5-5 0-4.42-4.03-8-9-8zm-5.5 9c-.83 0-1.5-.67-1.5-1.5S5.67 9 6.5 9 8 9.67 8 10.5 7.33 12 6.5 12zm3-4C8.67 8 8 7.33 8 6.5S8.67 5 9.5 5s1.5.67 1.5 1.5S10.33 8 9.5 8zm5 0c-.83 0-1.5-.67-1.5-1.5S13.67 5 14.5 5s1.5.67 1.5 1.5S15.33 8 14.5 8zm3 4c-.83 0-1.5-.67-1.5-1.5S16.67 9 17.5 9s1.5.67 1.5 1.5-.67 1.5-1.5 1.5z"/>
@@ -804,7 +777,6 @@
         <div class="tile-title">Theme</div>
       </div>
 
-      <!-- Wallpaper -->
       <div class="tile-card row-tile t-wallpaper" id="btnWallpaper">
         <svg width="28" height="28" viewBox="0 0 24 24" fill="#38bdf8">
           <path d="M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zM8.5 13.5l2.5 3.01L14.5 12l4.5 6H5l3.5-4.5z"/>
@@ -824,6 +796,39 @@
       <span class="status-dot">✓</span>
       <span>SNs Security 0.1 | 100% Offline Ready</span>
     </div>
+  </div>
+</div>
+
+<!-- ================= FORGOT PIN RECOVERY MODAL ================= -->
+<div class="modal-overlay" id="forgotPinModal">
+  <div class="modal-box">
+    <div class="modal-header">
+      <div class="modal-title">🔑 Forgot PIN — सुरक्षित रीसेट</div>
+      <button class="close-btn" id="closeForgotPinModal">✕</button>
+    </div>
+
+    <div class="info-box" id="forgotPinInfoText">
+      पुराने ऐप का PIN हैश अलग होने या PIN भूल जाने पर आप यहाँ से नया 6-Digit PIN सेट कर सकते हैं। आपका पुराना डेटा सुरक्षित रहेगा।
+    </div>
+
+    <div class="form-group" id="forgotVerifyGroup">
+      <label class="form-label">पुष्टि के लिए Master Password या Recovery Key डालें</label>
+      <input type="password" class="input-field" id="forgotSecretInput" placeholder="Master Password या Recovery Key..." />
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">नया 6 Digit PIN (केवल 6 अंक)</label>
+      <input type="password" inputmode="numeric" maxlength="6" class="input-field" id="forgotNewPinInput" placeholder="जैसे: 123456" />
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">नया 6 Digit PIN दोबारा डालें</label>
+      <input type="password" inputmode="numeric" maxlength="6" class="input-field" id="forgotConfirmPinInput" placeholder="दोबारा वही 6 अंक लिखें" />
+    </div>
+
+    <button class="action-btn green" id="btnSubmitForgotPin" style="width:100%; margin-top:8px;">
+      नया PIN सेव करें
+    </button>
   </div>
 </div>
 
@@ -907,7 +912,6 @@
     </div>
 
     <div class="folder-chips" id="folderChipsBar"></div>
-
     <div class="media-grid" id="mediaGridContainer"></div>
 
     <div class="info-box" style="font-size:0.76rem;">
@@ -996,7 +1000,6 @@
       <button class="close-btn" id="closeBackupModal">✕</button>
     </div>
 
-    <!-- Backup Creation Pane -->
     <div id="createBackupPane">
       <div class="info-box">
         कोई Cloud या इंटरनेट नहीं। सभी Encrypted Photos, Videos, Folders और Metadata को एक अलग <b>Backup Password</b> से एन्क्रिप्ट करके आपके फोन में फाइल डाउनलोड की जाएगी।
@@ -1010,7 +1013,6 @@
       </button>
     </div>
 
-    <!-- Restore Pane -->
     <div id="restoreBackupPane" style="display:none;">
       <div class="info-box">
         अपनी पुरानी <b>.snsbackup</b> फाइल चुनें और Backup Password डालें। मौजूदा डेटा डिलीट नहीं होगा और डुप्लिकेट फाइलें अपने आप बच जाएँगी।
@@ -1047,9 +1049,6 @@
 (() => {
   'use strict';
 
-  /* ==========================================================================
-     1. CONSTANTS & INDEXEDDB CONFIGURATION (SNSVaultLocal)
-     ========================================================================== */
   const DB_NAME = 'SNSVaultLocal';
   const DB_VERSION = 2;
   const STORE_MEDIA = 'media';
@@ -1057,27 +1056,21 @@
   const STORE_FOLDERS = 'folders';
 
   let db = null;
-  let activeMasterKey = null; // CryptoKey (AES-GCM 256) kept ONLY in RAM while unlocked
-  let activeObjectUrls = new Set(); // Track temporary ObjectURLs for cleanup
-  let currentVaultType = 'photo'; // 'photo' | 'video'
+  let activeMasterKey = null;
+  let activeObjectUrls = new Set();
+  let currentVaultType = 'photo';
   let currentFolderId = 'all';
   let currentViewingItem = null;
   let processedStudioBlob = null;
   let processedStudioName = 'studio_photo.jpg';
 
-  // Calculator & PIN Lock state
   let calcExpression = '';
   let isSettingNewPin = false;
   let tempNewPin = '';
   let failedPinAttempts = 0;
   let lockUntilTimestamp = 0;
-
-  // Auto-lock settings (in memory + persisted in settings store)
   let autoLockOnHide = true;
 
-  /* ==========================================================================
-     2. CRYPTOGRAPHIC UTILITIES (REAL WEB CRYPTO API — ZERO FAKE CRYPTO)
-     ========================================================================== */
   const textEncoder = new TextEncoder();
   const textDecoder = new TextDecoder();
 
@@ -1113,7 +1106,6 @@
       .join('');
   }
 
-  // Derive 256-bit key using PBKDF2-SHA256
   async function deriveKeyFromSecret(secretString, saltUint8, iterations = 250000, usages = ['encrypt', 'decrypt']) {
     const keyMaterial = await crypto.subtle.importKey(
       'raw',
@@ -1136,7 +1128,6 @@
     );
   }
 
-  // Derive PIN Hash (compatible with existing pinSalt / pinHash structure)
   async function hashPinWithSalt(pin, saltBase64) {
     const salt = new Uint8Array(base64ToBuf(saltBase64));
     const keyMaterial = await crypto.subtle.importKey(
@@ -1159,7 +1150,24 @@
     return bufToBase64(bits);
   }
 
-  // Generate a true 256-bit AES-GCM Master Key (extractable only during initial wrap)
+  // Fallback check if an older version stored SHA-256(salt + pin) or SHA-256(pin + salt) in hex/base64
+  async function checkLegacyPinFormats(pin, storedSalt, storedHash) {
+    if (!storedSalt || !storedHash) return false;
+    const candidates = [
+      storedSalt + pin,
+      pin + storedSalt,
+      storedSalt + ':' + pin,
+      pin
+    ];
+    for (const str of candidates) {
+      const digest = await crypto.subtle.digest('SHA-256', textEncoder.encode(str));
+      const hex = Array.from(new Uint8Array(digest)).map(b => b.toString(16).padStart(2, '0')).join('');
+      const b64 = bufToBase64(digest);
+      if (hex === storedHash || b64 === storedHash) return true;
+    }
+    return false;
+  }
+
   async function generateMasterKey() {
     return crypto.subtle.generateKey(
       { name: 'AES-GCM', length: 256 },
@@ -1168,7 +1176,6 @@
     );
   }
 
-  // Wrap Master Key with a KEK derived from Password or Recovery Key
   async function wrapMasterKeyWithSecret(masterCryptoKey, secretString) {
     const salt = getRandomBytes(16);
     const iv = getRandomBytes(12);
@@ -1185,7 +1192,6 @@
     };
   }
 
-  // Unwrap Master Key into a non-extractable runtime CryptoKey
   async function unwrapMasterKeyWithSecret(wrappedObj, secretString) {
     const salt = new Uint8Array(base64ToBuf(wrappedObj.salt));
     const iv = new Uint8Array(base64ToBuf(wrappedObj.iv));
@@ -1207,7 +1213,6 @@
     );
   }
 
-  // Encrypt raw ArrayBuffer with AES-GCM 256-bit and unique 12-byte IV
   async function encryptBuffer(plainBuffer, cryptoKey) {
     const iv = getRandomBytes(12);
     const cipherBuffer = await crypto.subtle.encrypt(
@@ -1222,7 +1227,6 @@
     };
   }
 
-  // Decrypt Blob/ArrayBuffer in RAM
   async function decryptToBuffer(cipherBlobOrBuffer, ivBase64, cryptoKey) {
     const iv = new Uint8Array(base64ToBuf(ivBase64));
     const cipherBuf =
@@ -1240,9 +1244,6 @@
     return hex.match(/.{1,4}/g).join('-');
   }
 
-  /* ==========================================================================
-     3. INDEXEDDB LAYER (PRESERVING EXISTING STORES & DATA)
-     ========================================================================== */
   function openVaultDB() {
     return new Promise((resolve, reject) => {
       const req = indexedDB.open(DB_NAME, DB_VERSION);
@@ -1314,10 +1315,7 @@
     });
   }
 
-  /* ==========================================================================
-     4. UI HELPERS & MEMORY HYGIENE
-     ========================================================================== */
-  function showToast(msg, duration = 3000) {
+  function showToast(msg, duration = 3200) {
     const el = document.getElementById('toastMsg');
     el.textContent = msg;
     el.style.display = 'block';
@@ -1364,7 +1362,7 @@
   }
 
   /* ==========================================================================
-     5. CALCULATOR & 6-DIGIT PIN AUTHENTICATION
+     CALCULATOR, PIN AUTH & SAFE FORGOT PIN RECOVERY
      ========================================================================== */
   async function initPinState() {
     const pinHash = await dbGetSetting('pinHash');
@@ -1377,6 +1375,85 @@
       isSettingNewPin = false;
       document.getElementById('calcPromptText').innerHTML =
         'Enter your 6 Digit PIN<br/>and press =';
+    }
+  }
+
+  async function openForgotPinDialog() {
+    const wrappedPass = await dbGetSetting('masterKeyWrappedByPassword');
+    const verifyGroup = document.getElementById('forgotVerifyGroup');
+    const infoText = document.getElementById('forgotPinInfoText');
+
+    document.getElementById('forgotSecretInput').value = '';
+    document.getElementById('forgotNewPinInput').value = '';
+    document.getElementById('forgotConfirmPinInput').value = '';
+
+    if (!wrappedPass) {
+      // Master Password not set yet (e.g., upgrading from old app) -> allow direct PIN reset
+      verifyGroup.style.display = 'none';
+      infoText.textContent =
+        'आपका Master Password अभी सेट नहीं हुआ है। आप सीधे नया 6-Digit PIN सेट कर सकते हैं—आपका पुराना डेटा सुरक्षित रहेगा।';
+    } else {
+      // Master Password is set -> require Master Password or Recovery Key to reset PIN
+      verifyGroup.style.display = 'flex';
+      infoText.textContent =
+        'सुरक्षा के लिए नया 6-Digit PIN सेट करने से पहले अपना Vault Master Password या Recovery Key दर्ज करें।';
+    }
+
+    document.getElementById('forgotPinModal').classList.add('active');
+  }
+
+  async function submitForgotPinReset() {
+    const newPin = document.getElementById('forgotNewPinInput').value.trim();
+    const confirmPin = document.getElementById('forgotConfirmPinInput').value.trim();
+
+    if (!/^\d{6}$/.test(newPin)) {
+      showToast('नया PIN ठीक 6 अंकों (0-9) का होना चाहिए');
+      return;
+    }
+    if (newPin !== confirmPin) {
+      showToast('दोनों 6 Digit PIN आपस में मेल नहीं खाते');
+      return;
+    }
+
+    const wrappedPass = await dbGetSetting('masterKeyWrappedByPassword');
+    const wrappedRec = await dbGetSetting('masterKeyWrappedByRecovery');
+
+    if (wrappedPass) {
+      const secret = document.getElementById('forgotSecretInput').value.trim();
+      if (!secret) {
+        showToast('कृपया Master Password या Recovery Key डालें');
+        return;
+      }
+      let verifiedKey = null;
+      try {
+        verifiedKey = await unwrapMasterKeyWithSecret(wrappedPass, secret);
+      } catch {
+        try {
+          verifiedKey = await unwrapMasterKeyWithSecret(wrappedRec, secret.toUpperCase());
+        } catch {
+          showToast('❌ गलत Master Password या Recovery Key! PIN रीसेट नहीं हुआ।');
+          return;
+        }
+      }
+      activeMasterKey = verifiedKey;
+    }
+
+    const newSalt = bufToBase64(getRandomBytes(16));
+    const newHash = await hashPinWithSalt(newPin, newSalt);
+    await dbSetSetting('pinSalt', newSalt);
+    await dbSetSetting('pinHash', newHash);
+
+    failedPinAttempts = 0;
+    lockUntilTimestamp = 0;
+    isSettingNewPin = false;
+    document.getElementById('calcPromptText').innerHTML =
+      'Enter your 6 Digit PIN<br/>and press =';
+
+    document.getElementById('forgotPinModal').classList.remove('active');
+    showToast('✅ नया 6 Digit PIN सेट हो गया!');
+
+    if (activeMasterKey) {
+      await checkAndRunLegacyMigration();
     }
   }
 
@@ -1417,7 +1494,6 @@
         return;
       }
 
-      // 1. First-time PIN Setup Flow
       if (isSettingNewPin) {
         if (!/^\d{6}$/.test(calcExpression)) {
           showToast('कृपया ठीक 6 अंकों (0-9) का नया PIN डालें');
@@ -1456,13 +1532,26 @@
         }
       }
 
-      // 2. Check if 6-digit PIN entered
       if (/^\d{6}$/.test(calcExpression)) {
         const storedSalt = await dbGetSetting('pinSalt');
         const storedHash = await dbGetSetting('pinHash');
-        const candidateHash = await hashPinWithSalt(calcExpression, storedSalt);
+        let isValid = false;
 
-        if (candidateHash === storedHash) {
+        try {
+          const candidateHash = await hashPinWithSalt(calcExpression, storedSalt);
+          if (candidateHash === storedHash) isValid = true;
+        } catch (_) {}
+
+        // Also check common legacy SHA-256 formats and seamlessly upgrade hash if matched
+        if (!isValid && (await checkLegacyPinFormats(calcExpression, storedSalt, storedHash))) {
+          isValid = true;
+          const upgradedSalt = bufToBase64(getRandomBytes(16));
+          const upgradedHash = await hashPinWithSalt(calcExpression, upgradedSalt);
+          await dbSetSetting('pinSalt', upgradedSalt);
+          await dbSetSetting('pinHash', upgradedHash);
+        }
+
+        if (isValid) {
           failedPinAttempts = 0;
           calcExpression = '';
           display.textContent = '0';
@@ -1476,15 +1565,14 @@
           if (failedPinAttempts >= 3) {
             const delaySec = Math.min(300, Math.pow(2, failedPinAttempts - 2) * 5);
             lockUntilTimestamp = Date.now() + delaySec * 1000;
-            showToast(`गलत PIN! सुरक्षा के लिए ${delaySec} सेकंड का लॉक लगा है।`);
+            showToast(`गलत PIN! ${delaySec} सेकंड का लॉक लगा है (या नीचे Forgot PIN दबाएँ)।`);
           } else {
-            showToast('गलत 6 Digit PIN');
+            showToast('गलत 6 Digit PIN (भूल गए हों तो Forgot PIN दबाएँ)');
           }
           return;
         }
       }
 
-      // 3. Normal Calculator Arithmetic
       if (calcExpression) {
         const ans = evaluateSafeMath(calcExpression);
         display.textContent = ans;
@@ -1499,14 +1587,13 @@
   }
 
   /* ==========================================================================
-     6. MASTER KEY SETUP / UNLOCK & LEGACY MIGRATION FLOW
+     MASTER KEY SETUP / UNLOCK & LEGACY MIGRATION
      ========================================================================== */
   async function onPinVerified() {
     const wrappedByPass = await dbGetSetting('masterKeyWrappedByPassword');
     const modal = document.getElementById('masterModal');
 
     if (!wrappedByPass) {
-      // First time setting up cryptographic Master Key
       document.getElementById('masterModalTitle').textContent = '🔐 Master Encryption Setup';
       document.getElementById('masterModalDesc').textContent =
         '6-Digit PIN केवल ऐप लॉक के लिए है। आपकी फोटो और वीडियो को AES-GCM 256-bit से सुरक्षित करने के लिए एक मजबूत Master Password सेट करें।';
@@ -1515,7 +1602,6 @@
       document.getElementById('recoveryRevealSection').style.display = 'none';
       modal.classList.add('active');
     } else {
-      // Unlock Master Key in RAM
       document.getElementById('masterModalTitle').textContent = '🔓 Vault Master Key अनलॉक करें';
       document.getElementById('masterModalDesc').textContent =
         'अपनी एन्क्रिप्टेड फाइलों को मेमोरी में डिक्रिप्ट करने के लिए अपना Master Password या Recovery Key दर्ज करें।';
@@ -1550,14 +1636,11 @@
       await dbSetSetting('masterKeyWrappedByPassword', wrappedPass);
       await dbSetSetting('masterKeyWrappedByRecovery', wrappedRec);
 
-      // Immediately unwrap as non-extractable runtime key
       activeMasterKey = await unwrapMasterKeyWithSecret(wrappedPass, pass);
 
-      // Clear sensitive inputs
       document.getElementById('masterPassInput').value = '';
       document.getElementById('masterPassConfirm').value = '';
 
-      // Show Recovery Key to user once
       document.getElementById('masterSetupForm').style.display = 'none';
       document.getElementById('recoveryRevealSection').style.display = 'block';
       document.getElementById('generatedRecoveryKeyText').textContent = recoveryKey;
@@ -1592,9 +1675,6 @@
     await checkAndRunLegacyMigration();
   }
 
-  /* ==========================================================================
-     7. SAFE LEGACY PLAINTEXT MIGRATION (VERIFY-BEFORE-DELETE)
-     ========================================================================== */
   function isLegacyUnencryptedRecord(item) {
     return item && (!item.encrypted || !item.iv || !item.cipherBlob);
   }
@@ -1666,10 +1746,8 @@
             cipherBlob
           };
 
-          // Step 1: Write encrypted record
           await dbPut(STORE_MEDIA, encryptedRecord);
 
-          // Step 2: Read back from IndexedDB and decrypt to verify integrity
           const readBackAll = await dbGetAll(STORE_MEDIA);
           const savedRecord = readBackAll.find((r) => r.id === encryptedRecord.id);
           if (!savedRecord || !savedRecord.cipherBlob) {
@@ -1687,7 +1765,6 @@
             throw new Error('Checksum mismatch after encryption');
           }
 
-          // Step 3: Only after 100% checksum match, plaintext fields are gone because record was replaced cleanly
           migratedCount++;
         } catch {
           showToast(`फाइल ${i + 1} के Migration में त्रुटि — अगली बार वहीं से जारी होगा।`);
@@ -1704,7 +1781,7 @@
   }
 
   /* ==========================================================================
-     8. VAULT HOME & ENCRYPTED MEDIA GALLERY (PHOTO / VIDEO)
+     VAULT HOME, GALLERY, STUDIO, BACKUP & SETTINGS
      ========================================================================== */
   async function enterVaultHomeScreen() {
     document.getElementById('calculatorScreen').style.display = 'none';
@@ -1904,20 +1981,13 @@
     }
   }
 
-  /* ==========================================================================
-     9. PHOTO STUDIO (PASSPORT, 2x2, 4x6, 3.5x5, CUSTOM, TARGET KB + ENCRYPT)
-     ========================================================================== */
   function getStudioDimensions() {
     const preset = document.getElementById('studioPreset').value;
     switch (preset) {
-      case 'passport':
-        return { w: 413, h: 531 }; // 35x45 mm @ 300 DPI
-      case '2x2':
-        return { w: 600, h: 600 }; // 2x2 inch @ 300 DPI
-      case '4x6':
-        return { w: 1200, h: 1800 }; // 4x6 inch @ 300 DPI
-      case '3.5x5':
-        return { w: 1050, h: 1500 }; // 3.5x5 inch @ 300 DPI
+      case 'passport': return { w: 413, h: 531 };
+      case '2x2': return { w: 600, h: 600 };
+      case '4x6': return { w: 1200, h: 1800 };
+      case '3.5x5': return { w: 1050, h: 1500 };
       default:
         return {
           w: Math.max(50, parseInt(document.getElementById('studioCustomW').value, 10) || 800),
@@ -1961,7 +2031,6 @@
       ctx.fillRect(0, 0, w, h);
     }
 
-    // Center crop cover fit
     const scale = Math.max(w / img.width, h / img.height);
     const drawW = img.width * scale;
     const drawH = img.height * scale;
@@ -1971,7 +2040,6 @@
 
     let outBlob = await canvasToBlobAsync(canvas, format, quality);
 
-    // Binary search compression if Target KB specified for JPEG
     if (format === 'image/jpeg' && targetKB > 0) {
       let minQ = 0.05;
       let maxQ = 0.98;
@@ -1999,9 +2067,6 @@
     document.getElementById('btnSaveStudioVault').disabled = false;
   }
 
-  /* ==========================================================================
-     10. ENCRYPTED MANUAL BACKUP & RESTORE (WITH INTEGRITY & DEDUPLICATION)
-     ========================================================================== */
   async function generateManualEncryptedBackup() {
     if (!activeMasterKey) {
       showToast('पहले Master Key अनलॉक करें');
@@ -2040,7 +2105,6 @@
         });
       }
 
-      // Also include wrapped master key metadata so restored items remain decryptable even on a new device!
       const wrappedPass = await dbGetSetting('masterKeyWrappedByPassword');
       const wrappedRec = await dbGetSetting('masterKeyWrappedByRecovery');
 
@@ -2061,7 +2125,6 @@
       const innerBuffer = textEncoder.encode(innerJsonStr).buffer;
       const integritySha256 = await sha256Hex(innerBuffer);
 
-      // Encrypt outer backup envelope using user's Backup Password
       const backupSalt = getRandomBytes(16);
       const backupIv = getRandomBytes(12);
       const backupKey = await deriveKeyFromSecret(backupPass, backupSalt, 250000, ['encrypt']);
@@ -2132,7 +2195,6 @@
         return;
       }
 
-      // Derive Backup Key and attempt AES-GCM decryption
       const backupSalt = new Uint8Array(base64ToBuf(outerObj.salt));
       const backupIv = new Uint8Array(base64ToBuf(outerObj.iv));
       const encryptedBuf = base64ToBuf(outerObj.payloadBase64);
@@ -2155,7 +2217,6 @@
         return;
       }
 
-      // Verify SHA-256 Integrity
       const computedSha = await sha256Hex(decryptedInnerBuf);
       if (computedSha !== outerObj.integritySha256) {
         showToast('❌ Backup Integrity Check विफल! फाइल क्षतिग्रस्त है।');
@@ -2164,7 +2225,6 @@
 
       const innerPayload = JSON.parse(textDecoder.decode(decryptedInnerBuf));
 
-      // Merge Folders without deleting existing data
       const existingFolders = await dbGetAll(STORE_FOLDERS);
       const existingFolderIds = new Set(existingFolders.map((f) => f.id));
       for (const folder of innerPayload.folders || []) {
@@ -2173,7 +2233,6 @@
         }
       }
 
-      // Merge Media with Duplicate Protection (by ID or SHA-256 checksum)
       const existingMedia = await dbGetAll(STORE_MEDIA);
       const existingIds = new Set(existingMedia.map((m) => m.id));
       const existingHashes = new Set(existingMedia.map((m) => m.sha256).filter(Boolean));
@@ -2218,9 +2277,6 @@
     }
   }
 
-  /* ==========================================================================
-     11. SETTINGS MODALS (PIN CHANGE, RECOVERY KEY, AUTO-LOCK, THEME, WALLPAPER)
-     ========================================================================== */
   function openSettingsDialog(type) {
     const modal = document.getElementById('settingsModal');
     const title = document.getElementById('settingsModalTitle');
@@ -2289,7 +2345,6 @@
           showToast('कम से कम 8 अक्षरों का पासवर्ड डालें');
           return;
         }
-        // Re-export runtime key only if user unlocks current wrapped key
         const curSecret = prompt('पुष्टि के लिए अपना वर्तमान Master Password या Recovery Key डालें:');
         if (!curSecret) return;
         const wrappedPass = await dbGetSetting('masterKeyWrappedByPassword');
@@ -2417,13 +2472,9 @@
     if (themeName === 'crimson') document.body.classList.add('theme-crimson');
   }
 
-  /* ==========================================================================
-     12. INITIALIZATION & EVENT WIRING
-     ========================================================================== */
   async function bootApp() {
     await openVaultDB();
 
-    // Load saved Theme, Wallpaper & Auto-Lock
     const savedTheme = await dbGetSetting('theme');
     if (savedTheme) applyTheme(savedTheme);
 
@@ -2437,12 +2488,16 @@
 
     await initPinState();
 
-    // Calculator buttons
     document.querySelectorAll('.calc-btn').forEach((btn) => {
       btn.addEventListener('click', () => handleCalculatorKey(btn.getAttribute('data-key')));
     });
 
-    // Header top-right button
+    // Forgot PIN events
+    document.getElementById('btnForgotPinTrigger').onclick = openForgotPinDialog;
+    document.getElementById('closeForgotPinModal').onclick = () =>
+      document.getElementById('forgotPinModal').classList.remove('active');
+    document.getElementById('btnSubmitForgotPin').onclick = submitForgotPinReset;
+
     document.getElementById('headerActionBtn').onclick = () => {
       if (document.getElementById('vaultScreen').style.display === 'flex') {
         openSettingsDialog('security');
@@ -2452,7 +2507,6 @@
       }
     };
 
-    // Master Key Modal events
     document.getElementById('closeMasterModal').onclick = () => lockVaultAndWipeMemory();
     document.getElementById('btnCreateMasterKey').onclick = createMasterEncryptionKey;
     document.getElementById('btnUnlockWithMaster').onclick = unlockMasterEncryptionKey;
@@ -2467,7 +2521,6 @@
       await checkAndRunLegacyMigration();
     };
 
-    // Vault Tiles
     document.getElementById('btnPhotoVault').onclick = () => openMediaVault('photo');
     document.getElementById('btnVideoVault').onclick = () => openMediaVault('video');
     document.getElementById('btnPhotoStudio').onclick = () => {
@@ -2499,7 +2552,6 @@
       showToast('Vault लॉक हो गया और RAM साफ कर दी गई');
     };
 
-    // Media Modal actions
     document.getElementById('closeMediaModal').onclick = () => {
       revokeAllObjectUrls();
       document.getElementById('vaultMediaModal').classList.remove('active');
@@ -2520,14 +2572,12 @@
       await renderFoldersAndMedia();
     };
 
-    // Viewer close
     document.getElementById('closeViewerModal').onclick = () => {
       document.getElementById('viewerStage').innerHTML = '';
       revokeAllObjectUrls();
       document.getElementById('viewerModal').classList.remove('active');
     };
 
-    // Photo Studio events
     document.getElementById('closeStudioModal').onclick = () => {
       revokeAllObjectUrls();
       document.getElementById('studioModal').classList.remove('active');
@@ -2549,24 +2599,20 @@
       document.getElementById('studioModal').classList.remove('active');
     };
 
-    // Backup & Restore events
     document.getElementById('closeBackupModal').onclick = () =>
       document.getElementById('backupModal').classList.remove('active');
     document.getElementById('btnGenerateBackupFile').onclick = generateManualEncryptedBackup;
     document.getElementById('btnExecuteRestore').onclick = executeEncryptedRestore;
 
-    // Settings close
     document.getElementById('closeSettingsModal').onclick = () =>
       document.getElementById('settingsModal').classList.remove('active');
 
-    // Auto-Lock when app goes to background or screen turns off
     document.addEventListener('visibilitychange', () => {
       if (document.hidden && autoLockOnHide && activeMasterKey) {
         lockVaultAndWipeMemory();
       }
     });
 
-    // Register Offline Service Worker
     if ('serviceWorker' in navigator) {
       navigator.serviceWorker.register('service-worker.js').catch(() => {});
     }
@@ -2577,3 +2623,7 @@
 </script>
 </body>
 </html>
+
+
+
+
