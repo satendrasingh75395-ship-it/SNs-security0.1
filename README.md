@@ -1,29 +1,29 @@
-# SNs Security 0.1
+SNs Security 0.1 - Updated package
 
-## Included
-- Neon purple/blue dashboard inspired by the supplied reference.
-- App ID + Password sign-in (no phone OTP and no user-facing Gmail login).
-- Six-digit local PIN gate and PIN reset after re-authentication with App Password.
-- Calculator with +, -, *, /, %, decimal, clear, backspace and history.
-- Local encrypted photo/video vault (AES-GCM; PBKDF2-SHA256 key derivation).
-- Folder labels, remove, save-to-phone, encrypted Firebase Storage backup and restore.
-- Privacy/terms page and PWA manifest/service worker.
+मुख्य बदलाव:
+1. ऐप खुलते ही Calculator Lock स्क्रीन दिखती है।
+2. सामान्य जोड़, घटाव, गुणा, भाग, प्रतिशत और brackets के लिए सुरक्षित parser है; Function/eval का उपयोग नहीं है।
+3. Vault खोलने के लिए पहले App ID/Password से Login करें, फिर Calculator में 6 अंकों का PIN डालकर = दबाएँ।
+4. App ID Login/Setup बटन Calculator स्क्रीन पर है। Settings gear से भी Login/Settings खोल सकते हैं।
+5. Share App Link बटन मौजूदा ऐप URL दूसरे फोन पर शेयर/कॉपी करता है। यह केवल ऐप लिंक शेयर करता है, आपकी निजी फाइलें नहीं।
+6. Settings में 11 भाषा विकल्प, थीम, wallpaper, Privacy Policy, Terms & Conditions और App Permissions पेज जोड़े गए हैं। भाषा विकल्प सेव होता है; इस build में सभी कानूनी/सहायक पेजों का पूर्ण 11-भाषा अनुवाद अभी शामिल नहीं है।
+7. Service worker cache version बढ़ाया गया है ताकि पुराना पेज कैश से न खुले।
 
-## Important setup
-1. Open Firebase Console for project `sns-security-bfcf1`.
-2. Authentication > Sign-in method: enable **Email/Password**. This is only used internally for App ID credentials; users enter App ID, not Gmail.
-3. Create/confirm Firestore database and Firebase Storage.
-4. Replace `PASTE_YOUR_FIREBASE_API_KEY`, `PASTE_YOUR_MESSAGING_SENDER_ID`, and `PASTE_YOUR_FIREBASE_APP_ID` in `index.html` with the Web App config values from Project settings > Your apps.
-5. Publish `firestore.rules` and `storage.rules` from Firebase Console.
-6. Upload `index.html`, `manifest.json`, `sw.js` to the GitHub Pages app folder. Serve over HTTPS.
+इंस्टॉल/अपडेट:
+- GitHub repository में index.html, sw.js, manifest.json और rules files को इसी package के files से replace करें।
+- Firebase Console में Authentication > Sign-in method में Email/Password enabled होना चाहिए। यूज़र को Gmail/OTP UI नहीं दिखता; App ID को तकनीकी रूप से synthetic email में बदला जाता है।
+- Firestore Rules और Storage Rules को Firebase Console में publish करें।
+- GitHub Pages deploy होने के बाद Chrome में साइट खोलें। पुराने cached page के लिए Chrome Site settings > Storage > Clear data करें, फिर URL दोबारा खोलें।
 
-## Critical limitations to understand before real use
-- This is a browser/PWA implementation, not a native Android app. It cannot request every Android permission or lock the whole phone.
-- Files are encrypted locally using a key derived from the App Password. If the App Password is lost, encrypted files cannot be decrypted. There is no password recovery channel in this no-email/no-OTP design.
-- PIN Forgot verifies the current App Password and resets the local PIN. It does not recover a forgotten App Password.
-- Local PIN hash is stored in this browser profile. Clearing site data may remove it.
-- Cloud backup uploads encrypted blobs to Firebase Storage. Cloud restore requires signing in with the same App ID and Password and having working Firebase rules/billing/quotas.
-- Firebase Authentication's Email/Password provider is used with an internal synthetic address derived from the App ID (`<appid>@snsvault.app`). No email is sent and the user does not enter a Gmail address.
-- Before storing important/private data, test with disposable sample files and confirm backup/restore on a second device.
-- A legal disclaimer cannot waive statutory obligations or consumer rights. Have the privacy policy reviewed for your jurisdiction before public release.
-- This source is a functional starter implementation, not a security audit or production certification. Have it independently reviewed before relying on it for highly sensitive files.
+दूसरे फोन पर:
+- Share App Link से ऐप लिंक भेजें।
+- दूसरे फोन पर वही App ID और Password से Login करें।
+- PIN नया सेट करें (PIN hash डिवाइस-लोकल है), फिर Restore चलाएँ।
+- Restore के लिए वही App Password जरूरी है क्योंकि उससे encryption key बनती है।
+
+सीमाएँ/सुरक्षा:
+- Share button डेटा या Cloud backup खुद से नहीं भेजता; केवल ऐप का URL साझा करता है।
+- Cloud Backup/Restore Firebase project, rules, network, storage quota और Firebase pricing/limits पर निर्भर है।
+- App Password/PIN सुरक्षित रखें। PIN Forgot के लिए App Password चाहिए।
+- PWA Android system permissions को अपने नियंत्रण में नहीं बदल सकता। फाइलें user file picker से चुनी जाती हैं।
+- PIN hash इस build में localStorage में डिवाइस-लोकल है; इसे दूसरे फोन पर कॉपी नहीं किया जाता।
