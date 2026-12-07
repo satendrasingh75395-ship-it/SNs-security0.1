@@ -137,9 +137,106 @@ $("addPhotos").onclick=()=>addFiles($("photoFiles"),$("photoFolder").value.trim(
 $("addVideos").onclick=()=>addFiles($("videoFiles"),$("videoFolder").value.trim());
 async function renderList(type,target){const items=(await allMedia()).filter(x=>type==="image"?x.type.startsWith("image/"):x.type.startsWith("video/"));const root=$(target);root.innerHTML="";for(const item of items){const wrap=document.createElement("div");wrap.className="file";const media=document.createElement(item.type.startsWith("video/")?"video":"img");const raw=await decryptBytes(item.blob);const url=URL.createObjectURL(new Blob([raw],{type:item.type}));media.src=url;if(media.tagName==="VIDEO")media.controls=true;const name=document.createElement("small");name.textContent=item.name+" · "+item.folder;const rm=document.createElement("button");rm.textContent="Remove";rm.className="red";rm.onclick=async()=>{if(confirm("इस फाइल को Vault से स्थायी रूप से हटाएं?")){URL.revokeObjectURL(url);await removeMedia(item.id);renderMedia();}};const down=document.createElement("button");down.textContent="फोन में Save";down.onclick=()=>{const a=document.createElement("a");a.href=url;a.download=item.name;a.click();};wrap.append(media,name,rm,down);root.append(wrap);}}
 async function renderMedia(){if(!currentUser||!masterKey)return;await renderList("image","photosList");await renderList("video","videosList");renderFolders();}
+
+  
 let calcHistory=[];
-function updateCalc(){ $("calcDisplay").textContent=calc;}
-$("calcKeys").onclick=e=>{const k=e.target.dataset.k;if(!k)return;if(k==="C")calc="0";else if(k==="back")calc=calc.length>1?calc.slice(0,-1):"0";else if(k==="="){try{if(!/^[0-9+\-*/%.() ]+$/.test(calc))throw 0;const expr=calc.replace(/(\d+(?:\.\d+)?)%/g,"($1/100)");const result=Function('"use strict";return ('+expr+')')();if(!Number.isFinite(result))throw 0;calcHistory.unshift(calc+" = "+result);calcHistory=calcHistory.slice(0,50);$("calcHistory").innerHTML=calcHistory.map(escapeHtml).join("<br>");calc=String(Number(result.toFixed(10)));}catch{calc="Error";}}else calc=calc==="0"||calc==="Error"?k:calc+k;updateCalc();};
+
+function updateCalc(){
+  $("calcDisplay").textContent=calc;
+}
+
+function calculateExpression(input){
+  const tokens=input.match(/\d+(?:\.\d*)?|\.\d+|[+\-*/()%]/g);
+  if(!tokens || tokens.join("")!==input.replace(/\s/g,"")) {
+    throw Error("Invalid");
+  }
+
+  let i=0;
+
+  function expression(){
+    let value=term();
+
+    while(tokens[i]==="+" || tokens[i]==="-"){
+      const op=tokens[i++];
+      const right=term();
+      value=op==="+" ? value+right : value-right;
+    }
+    return value;
+  }
+
+  function term(){
+    let value=factor();
+
+    while(tokens[i]==="*" || tokens[i]==="/"){
+      const op=tokens[i++];
+      const right=factor();
+      if(op==="/" && right===0) throw Error("Divide by zero");
+      value=op==="*" ? value*right : value/right;
+    }
+    return value;
+  }
+
+  function factor(){
+    let value;
+
+    if(tokens[i]==="+"){
+      i++;
+      value=factor();
+    } else if(tokens[i]==="-"){
+      i++;
+      value=-factor();
+    } else if(tokens[i]==="("){
+      i++;
+      value=expression();
+      if(tokens[i++]!==")") throw Error("Bracket");
+    } else {
+      const token=tokens[i++];
+      if(!token || !/^(?:\d+(?:\.\d*)?|\.\d+)$/.test(token)){
+        throw Error("Number");
+      }
+      value=Number(token);
+    }
+
+    while(tokens[i]==="%"){
+      i++;
+      value=value/100;
+    }
+
+    return value;
+  }
+
+  const result=expression();
+  if(i!==tokens.length || !Number.isFinite(result)){
+    throw Error("Invalid");
+  }
+  return result;
+}
+
+$("calcKeys").onclick=e=>{
+  const k=e.target.dataset.k;
+  if(!k) return;
+
+  if(k==="C"){
+    calc="0";
+  } else if(k==="back"){
+    calc=calc.length>1 ? calc.slice(0,-1) : "0";
+  } else if(k==="="){
+    try{
+      const result=calculateExpression(calc);
+      calcHistory.unshift(calc+" = "+result);
+      calcHistory=calcHistory.slice(0,50);
+      $("calcHistory").innerHTML=calcHistory.map(escapeHtml).join("<br>");
+      calc=String(Number(result.toFixed(10)));
+    } catch{
+      calc="Error";
+    }
+  } else {
+    calc=calc==="0" || calc==="Error" ? k : calc+k;
+  }
+
+  updateCalc();
+};
+  
 $("backupNow").onclick=async()=>{try{message("backupMsg","Backup चल रहा है…");const items=await allMedia();for(const it of items){const path=`users/${currentUser.uid}/backup/${it.id}.bin`;await uploadBytes(ref(storage,path),it.blob,{contentType:"application/octet-stream",customMetadata:{name:encodeURIComponent(it.name),type:it.type,folder:encodeURIComponent(it.folder)}});}await setDoc(doc(db,"users",currentUser.uid),{lastBackupAt:Date.now(),backupCount:items.length},{merge:true});message("backupMsg",`${items.length} encrypted files का backup पूरा हुआ।`);}catch(e){message("backupMsg","Backup error: "+e.message);}};
 $("restoreNow").onclick=async()=>{try{message("restoreMsg","Restore चल रहा है…");const listing=await listAll(ref(storage,`users/${currentUser.uid}/backup`));let count=0;for(const f of listing.items){const url=await getDownloadURL(f);const res=await fetch(url);const blob=await res.blob();const meta=await import("https://www.gstatic.com/firebasejs/10.14.1/firebase-storage.js").then(m=>m.getMetadata(f));const name=decodeURIComponent(meta.customMetadata?.name||"restored-file");const type=meta.customMetadata?.type||"application/octet-stream";const folder=decodeURIComponent(meta.customMetadata?.folder||"Restored");await putMedia({id:f.name.replace(/\.bin$/,""),name,type,folder,blob,createdAt:Date.now()});count++;}await renderMedia();message("restoreMsg",`${count} files restore हुईं।`);}catch(e){message("restoreMsg","Restore error: "+e.message);}};
 $("theme").onchange=e=>{const v=e.target.value;document.documentElement.style.setProperty("--purple",v==="blue"?"#005dff":v==="green"?"#00b887":"#8b00ff");};
