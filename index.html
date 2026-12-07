@@ -27,7 +27,7 @@ a{color:#bdeaff}label{font-size:13px;color:#ddd}
 <main>
 <div class="banner">🛡️ Your Privacy · Our Priority</div>
 
-<section id="auth" class="panel">
+<section id="auth" class="panel hidden">
 <h2>🔐 App ID Login</h2>
 <p class="muted">नया App ID बनाएं या अपने App ID और Password से लॉगिन करें। Gmail और Mobile OTP का उपयोग नहीं होता।</p>
 <input id="appId" autocomplete="username" placeholder="अपना App ID (3–24 अक्षर)">
@@ -61,16 +61,16 @@ a{color:#bdeaff}label{font-size:13px;color:#ddd}
 <section id="page-photos" class="panel hidden"><h2>🖼️ Photo Vault</h2><input id="photoFiles" type="file" accept="image/*" multiple><input id="photoFolder" placeholder="Folder (वैकल्पिक)"><div class="actions"><button id="addPhotos">फोटो Secure करें</button><button data-home class="secondary">Dashboard</button></div><div id="photosList" class="gallery"></div></section>
 <section id="page-videos" class="panel hidden"><h2>🎬 Video Vault</h2><input id="videoFiles" type="file" accept="video/*" multiple><input id="videoFolder" placeholder="Folder (वैकल्पिक)"><div class="actions"><button id="addVideos">वीडियो Secure करें</button><button data-home class="secondary">Dashboard</button></div><div id="videosList" class="gallery"></div></section>
 <section id="page-folders" class="panel hidden"><h2>📁 Folders</h2><input id="newFolder" placeholder="नया Folder नाम"><button id="createFolder" class="wide">Folder बनाएं</button><div id="folderList"></div><button data-home class="wide secondary">Dashboard</button></section>
-<section id="page-calculator" class="panel hidden"><h2>🧮 Calculator</h2><div id="calcDisplay" class="calc-display">0</div><div class="keys" id="calcKeys">
+<section id="page-calculator" class="panel"><h2>🧮 Calculator Lock</h2><p class="muted">सामान्य Calculator इस्तेमाल करें। Vault खोलने के लिए अपना 6 अंकों का PIN डालकर = दबाएँ। पहले App ID से Login करना जरूरी है।</p><div id="calcDisplay" class="calc-display">0</div><div class="keys" id="calcKeys">
 <button data-k="7">7</button><button data-k="8">8</button><button data-k="9">9</button><button data-k="/">÷</button>
 <button data-k="4">4</button><button data-k="5">5</button><button data-k="6">6</button><button data-k="*">×</button>
 <button data-k="1">1</button><button data-k="2">2</button><button data-k="3">3</button><button data-k="-">−</button>
 <button data-k="0">0</button><button data-k=".">.</button><button data-k="C" class="clear">C</button><button data-k="+">+</button>
 <button data-k="back">⌫</button><button data-k="=" class="equals">=</button>
-</div><h3>History</h3><div id="calcHistory" class="muted"></div><button data-home class="wide secondary">Dashboard</button></section>
+</div><h3>History</h3><div id="calcHistory" class="muted"></div><p id="calcLockMsg" class="muted" aria-live="polite"></p><div class="actions"><button id="calcAccount" class="secondary">App ID Login / Setup</button><button id="calcPinForgot" class="secondary">PIN Forgot</button><button id="shareApp" class="green">Share App Link</button></div></section>
 <section id="page-backup" class="panel hidden"><h2>☁️ Cloud Backup</h2><p class="muted">आपकी vault files encrypted रूप में Firebase Storage पर जाएंगी। वही App ID और Password दूसरे फोन में इस्तेमाल करें।</p><button id="backupNow" class="wide green">अभी Cloud Backup करें</button><p id="backupMsg" class="muted"></p><button data-home class="wide secondary">Dashboard</button></section>
 <section id="page-restore" class="panel hidden"><h2>🔄 Restore</h2><p class="muted">Cloud में मौजूद आपकी आखिरी backup सूची से फाइलें वापस लाएं।</p><button id="restoreNow" class="wide green">Cloud से Restore करें</button><p id="restoreMsg" class="muted"></p><button data-home class="wide secondary">Dashboard</button></section>
-<section id="page-settings" class="panel hidden"><h2>🎨 Settings</h2><label>Theme</label><select id="theme"><option value="purple">Purple Neon</option><option value="blue">Blue Neon</option><option value="green">Green Neon</option></select><p class="muted">Wallpaper चयन भविष्य के अपडेट में जोड़ा जा सकता है।</p><button id="settingsPin">PIN बदलें</button><button data-home class="wide secondary">Dashboard</button></section>
+<section id="page-settings" class="panel hidden"><h2>⚙️ Settings</h2><label>Language / भाषा</label><select id="language"><option value="hi">हिन्दी</option><option value="en">English</option><option value="pa">ਪੰਜਾਬੀ</option><option value="bho">भोजपुरी</option><option value="ta">தமிழ்</option><option value="te">తెలుగు</option><option value="kn">ಕನ್ನಡ</option><option value="ur">اردو</option><option value="zh">简体中文</option><option value="mr">मराठी</option><option value="bn">বাংলা</option></select><p id="languageNote" class="muted">भाषा चुनें। मुख्य ऐप लेबल बदलेंगे; कानूनी पेज का पूरा अनुवाद अगली भाषा सामग्री में जोड़ा जाना है।</p><label>Theme</label><select id="theme"><option value="purple">Purple Neon</option><option value="blue">Blue Neon</option><option value="green">Green Neon</option><option value="pink">Pink Neon</option></select><label>Wallpaper</label><input id="wallpaperFile" type="file" accept="image/*"><button id="applyWallpaper" class="wide">Wallpaper लगाएँ</button><div class="actions"><button id="settingsPin">PIN बदलें</button><button id="settingsShare">Share App Link</button></div><button data-page="privacy" class="wide secondary">Privacy Policy</button><button data-page="terms" class="wide secondary">Terms & Conditions</button><button data-page="permissions" class="wide secondary">App Permissions</button><button data-home class="wide secondary">Dashboard</button></section>
 <section id="page-privacy" class="panel hidden"><h2>Privacy Policy & Terms</h2>
 <p><b>स्थानीय सुरक्षा:</b> चुनी गई फोटो और वीडियो को ऐप में AES-GCM encryption के साथ सहेजने का लक्ष्य है। PIN ऐप का प्रवेश लॉक है; मजबूत App Password डेटा एन्क्रिप्शन कुंजी बनाने में उपयोग होता है।</p>
 <p><b>Cloud:</b> Cloud Backup चालू करने पर encrypted files Firebase Authentication, Firestore और Storage में सेव होती हैं। इंटरनेट और Firebase उपलब्धता जरूरी है।</p>
@@ -79,6 +79,8 @@ a{color:#bdeaff}label{font-size:13px;color:#ddd}
 <p><b>Permissions:</b> ऐप केवल उपयोगकर्ता द्वारा फाइल चुनने पर फोटो/वीडियो फाइल एक्सेस मांगता है। PWA सभी फोन permissions नहीं ले सकता और बिना जरूरत permissions नहीं मांगेगा।</p>
 <p class="muted">ऐप में कोई Mobile OTP या Gmail sign-in नहीं है। App ID login Firebase Email/Password provider के तकनीकी उपयोग से चलता है; उपयोगकर्ता को ईमेल की जरूरत नहीं है।</p>
 <button data-home class="wide secondary">Dashboard</button></section>
+<section id="page-terms" class="panel hidden"><h2>Terms & Conditions</h2><p>इस ऐप का उपयोग करके आप समझते हैं कि SNs Security आपकी चुनी हुई फोटो और वीडियो को आपके डिवाइस के ब्राउज़र स्टोरेज में एन्क्रिप्ट करके रखता है और आपकी अनुमति पर ही Cloud Backup करता है।</p><p>App ID, Password और PIN सुरक्षित रखना आपकी जिम्मेदारी है। Password खोने पर encrypted डेटा वापस पाना संभव नहीं हो सकता। ऐप और Firebase/डिवाइस सेवाओं की उपलब्धता की गारंटी नहीं है। महत्वपूर्ण फाइलों की अलग कॉपी रखें।</p><p>ऐप का उपयोग अपने जोखिम पर करें। यह शर्तें लागू कानून के तहत आपके वैधानिक अधिकारों को समाप्त नहीं करतीं।</p><button data-home class="wide secondary">Dashboard</button></section>
+<section id="page-permissions" class="panel hidden"><h2>App Permissions</h2><p>फोटो या वीडियो जोड़ते समय आप Android/ब्राउज़र के File Picker से फाइल चुनते हैं। ऐप बिना जरूरत कैमरा, माइक्रोफोन, कॉन्टैक्ट या लोकेशन की अनुमति नहीं मांगता।</p><p>Cloud Backup और Restore के लिए इंटरनेट कनेक्शन जरूरी है। PWA में वास्तविक सिस्टम अनुमति Android और ब्राउज़र नियंत्रित करते हैं।</p><button data-home class="wide secondary">Dashboard</button></section>
 <div class="foot">SNs Security 0.1 · Privacy First · Use at your own risk</div>
 </main>
 <script type="module">
@@ -87,7 +89,7 @@ import {getAuth,createUserWithEmailAndPassword,signInWithEmailAndPassword,signOu
 import {getFirestore,doc,setDoc,getDoc,collection,getDocs,deleteDoc} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 import {getStorage,ref,uploadBytes,listAll,getDownloadURL,deleteObject} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-storage.js";
 
-// For Firebase JS SDK v7.20.0 and later, measurementId is optional
+/* Firebase Console > Project settings > Your apps से अपनी config यहां भरें */
 const firebaseConfig = {
   apiKey: "AIzaSyCSrykEJCLNeUtTY__f_UMjoPUIf9JWexw",
   authDomain: "sns-security-bfcf1.firebaseapp.com",
@@ -97,9 +99,8 @@ const firebaseConfig = {
   appId: "1:293163824616:web:dd1ac75b02c48cc3eba05d",
   measurementId: "G-47L7R6JEQL"
 };
-
 const $=id=>document.getElementById(id);
-const sections=["auth","pin","dashboard","page-photos","page-videos","page-folders","page-calculator","page-backup","page-restore","page-settings","page-privacy"];
+const sections=["auth","pin","dashboard","page-photos","page-videos","page-folders","page-calculator","page-backup","page-restore","page-settings","page-privacy","page-terms","page-permissions"];
 let app,auth,db,storage,currentUser=null,masterKey=null,pinMode="unlock",calc="0",history=[];
 const enc=new TextEncoder(),dec=new TextDecoder();
 function show(id){sections.forEach(s=>$(s).classList.add("hidden"));$(id).classList.remove("hidden");}
@@ -118,17 +119,19 @@ async function putMedia(item){const d=await openDb();return new Promise((res,rej
 async function removeMedia(id){const d=await openDb();return new Promise((res,rej)=>{const r=d.transaction("media","readwrite").objectStore("media").delete(id);r.onsuccess=()=>res();r.onerror=()=>rej(r.error);});}
 function newId(){return crypto.randomUUID();}
 async function setupCrypto(password){const refDoc=doc(db,"users",currentUser.uid);let snap=await getDoc(refDoc);let salt;if(!snap.exists()){salt=crypto.getRandomValues(new Uint8Array(16));await setDoc(refDoc,{appId:$("appId").value.trim().toLowerCase(),salt:b64(salt),createdAt:Date.now()});}else salt=unb64(snap.data().salt);masterKey=await deriveKey(password,salt);}
-async function unlockFlow(password){await setupCrypto(password);const p=localStorage.getItem("sns_pin_hash");if(!p){pinMode="setup";$("pinPrompt").textContent="पहली बार 6 Digit PIN बनाएं।";}else{pinMode="unlock";$("pinPrompt").textContent="अपना 6 Digit PIN डालें।";}show("pin");}
+async function unlockFlow(password){await setupCrypto(password);const p=localStorage.getItem("sns_pin_hash");if(!p){pinMode="setup";$("pinPrompt").textContent="पहली बार 6 Digit PIN बनाएं।";show("pin");}else{show("page-calculator");message("calcLockMsg","Account जुड़ गया। अब Calculator में अपना 6 अंकों का PIN डालकर = दबाएँ।");}}
 async function hashPin(p){const h=await crypto.subtle.digest("SHA-256",enc.encode(p+"|SNsSecurity01"));return b64(h);}
 $("signup").onclick=async()=>{const id=$("appId").value.trim(),pw=$("appPass").value;if(!validId(id)||pw.length<8)return message("authMsg","App ID 3–24 अक्षर और Password कम से कम 8 अक्षर रखें।");try{if(firebaseConfig.apiKey.startsWith("PASTE_"))throw Error("पहले Firebase config भरें।");initFirebase();const cred=await createUserWithEmailAndPassword(auth,appEmail(id),pw);currentUser=cred.user;await setupCrypto(pw);pinMode="setup";show("pin");$("pinPrompt").textContent="अपना नया 6 Digit PIN बनाएं।";}catch(e){message("authMsg",e.message);}};
 $("login").onclick=async()=>{const id=$("appId").value.trim(),pw=$("appPass").value;if(!validId(id)||!pw)return message("authMsg","App ID और Password भरें।");try{initFirebase();const cred=await signInWithEmailAndPassword(auth,appEmail(id),pw);currentUser=cred.user;await unlockFlow(pw);}catch(e){message("authMsg","Login नहीं हुआ: "+e.message);}};
-$("pinSubmit").onclick=async()=>{const p=$("pinInput").value;if(!/^\d{6}$/.test(p))return message("pinMsg","6 अंकों का PIN डालें।");const h=await hashPin(p);if(pinMode==="setup"){localStorage.setItem("sns_pin_hash",h);show("dashboard");renderMedia();}else if(h===localStorage.getItem("sns_pin_hash")){show("dashboard");renderMedia();}else message("pinMsg","गलत PIN। दोबारा कोशिश करें।");$("pinInput").value="";};
+$("pinSubmit").onclick=async()=>{const p=$("pinInput").value;if(!/^\d{6}$/.test(p))return message("pinMsg","6 अंकों का PIN डालें।");const h=await hashPin(p);if(pinMode==="setup"){localStorage.setItem("sns_pin_hash",h);show("page-calculator");message("calcLockMsg","PIN सेट हो गया। अब Calculator Lock से Vault खोलें।");}else if(h===localStorage.getItem("sns_pin_hash")){show("dashboard");renderMedia();}else message("pinMsg","गलत PIN। दोबारा कोशिश करें।");$("pinInput").value="";};
 $("pinForgot").onclick=()=>{if(!currentUser)return message("pinMsg","पहले App ID और Password से Login करें।");const ok=prompt("PIN reset करने के लिए अपना App Password दोबारा डालें:");if(ok){import("https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js").then(async m=>{try{const {reauthenticateWithCredential,EmailAuthProvider}=m;await reauthenticateWithCredential(currentUser,EmailAuthProvider.credential(currentUser.email,ok));localStorage.removeItem("sns_pin_hash");pinMode="setup";$("pinPrompt").textContent="नया 6 Digit PIN बनाएं।";message("pinMsg","पहचान सत्यापित। नया PIN सेट करें।");}catch(e){message("pinMsg","Password सत्यापित नहीं हुआ।");}});}};
-$("logout").onclick=async()=>{masterKey=null;currentUser=null;await signOut(auth);show("auth");};
+$("logout").onclick=async()=>{masterKey=null;currentUser=null;await signOut(auth);show("page-calculator");message("calcLockMsg","Logout हो गया। Login के बिना Vault नहीं खुलेगा।") ;};
 $("changePin").onclick=$("settingsPin").onclick=()=>{pinMode="setup";$("pinPrompt").textContent="नया 6 Digit PIN बनाएं।";show("pin");};
 document.querySelectorAll("[data-page]").forEach(b=>b.onclick=()=>show("page-"+b.dataset.page));
 document.querySelectorAll("[data-home]").forEach(b=>b.onclick=()=>show("dashboard"));
 $("settingsTop").onclick=()=>show(currentUser?"page-settings":"auth");
+$("calcAccount").onclick=()=>show("auth");
+$("calcPinForgot").onclick=()=>{if(!currentUser){message("calcLockMsg","पहले App ID और Password से Login करें।");return;}const ok=prompt("PIN reset करने के लिए App Password डालें:");if(ok){import("https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js").then(async m=>{try{const {reauthenticateWithCredential,EmailAuthProvider}=m;await reauthenticateWithCredential(currentUser,EmailAuthProvider.credential(currentUser.email,ok));localStorage.removeItem("sns_pin_hash");pinMode="setup";$("pinPrompt").textContent="नया 6 Digit PIN बनाएं।";show("pin");}catch(e){message("calcLockMsg","Password सत्यापित नहीं हुआ।");}});}};
 $("createFolder").onclick=()=>{const n=$("newFolder").value.trim();if(!n)return;let a=JSON.parse(localStorage.getItem("sns_folders")||"[]");if(!a.includes(n))a.push(n);localStorage.setItem("sns_folders",JSON.stringify(a));$("newFolder").value="";renderFolders();};
 function renderFolders(){const a=JSON.parse(localStorage.getItem("sns_folders")||"[]");$("folderList").innerHTML=a.map(x=>`<p>📁 ${escapeHtml(x)}</p>`).join("")||"<p class=muted>अभी कोई Folder नहीं है।</p>";}
 function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
@@ -137,110 +140,49 @@ $("addPhotos").onclick=()=>addFiles($("photoFiles"),$("photoFolder").value.trim(
 $("addVideos").onclick=()=>addFiles($("videoFiles"),$("videoFolder").value.trim());
 async function renderList(type,target){const items=(await allMedia()).filter(x=>type==="image"?x.type.startsWith("image/"):x.type.startsWith("video/"));const root=$(target);root.innerHTML="";for(const item of items){const wrap=document.createElement("div");wrap.className="file";const media=document.createElement(item.type.startsWith("video/")?"video":"img");const raw=await decryptBytes(item.blob);const url=URL.createObjectURL(new Blob([raw],{type:item.type}));media.src=url;if(media.tagName==="VIDEO")media.controls=true;const name=document.createElement("small");name.textContent=item.name+" · "+item.folder;const rm=document.createElement("button");rm.textContent="Remove";rm.className="red";rm.onclick=async()=>{if(confirm("इस फाइल को Vault से स्थायी रूप से हटाएं?")){URL.revokeObjectURL(url);await removeMedia(item.id);renderMedia();}};const down=document.createElement("button");down.textContent="फोन में Save";down.onclick=()=>{const a=document.createElement("a");a.href=url;a.download=item.name;a.click();};wrap.append(media,name,rm,down);root.append(wrap);}}
 async function renderMedia(){if(!currentUser||!masterKey)return;await renderList("image","photosList");await renderList("video","videosList");renderFolders();}
-
-  
 let calcHistory=[];
-
-function updateCalc(){
-  $("calcDisplay").textContent=calc;
-}
-
+function updateCalc(){ $("calcDisplay").textContent=calc; }
 function calculateExpression(input){
-  const tokens=input.match(/\d+(?:\.\d*)?|\.\d+|[+\-*/()%]/g);
-  if(!tokens || tokens.join("")!==input.replace(/\s/g,"")) {
-    throw Error("Invalid");
-  }
-
-  let i=0;
-
-  function expression(){
-    let value=term();
-
-    while(tokens[i]==="+" || tokens[i]==="-"){
-      const op=tokens[i++];
-      const right=term();
-      value=op==="+" ? value+right : value-right;
-    }
-    return value;
-  }
-
-  function term(){
-    let value=factor();
-
-    while(tokens[i]==="*" || tokens[i]==="/"){
-      const op=tokens[i++];
-      const right=factor();
-      if(op==="/" && right===0) throw Error("Divide by zero");
-      value=op==="*" ? value*right : value/right;
-    }
-    return value;
-  }
-
-  function factor(){
-    let value;
-
-    if(tokens[i]==="+"){
-      i++;
-      value=factor();
-    } else if(tokens[i]==="-"){
-      i++;
-      value=-factor();
-    } else if(tokens[i]==="("){
-      i++;
-      value=expression();
-      if(tokens[i++]!==")") throw Error("Bracket");
-    } else {
-      const token=tokens[i++];
-      if(!token || !/^(?:\d+(?:\.\d*)?|\.\d+)$/.test(token)){
-        throw Error("Number");
-      }
-      value=Number(token);
-    }
-
-    while(tokens[i]==="%"){
-      i++;
-      value=value/100;
-    }
-
-    return value;
-  }
-
-  const result=expression();
-  if(i!==tokens.length || !Number.isFinite(result)){
-    throw Error("Invalid");
-  }
-  return result;
+ const tokens=input.match(/\d+(?:\.\d*)?|\.\d+|[+\-*/()%]/g);
+ if(!tokens || tokens.join("")!==input.replace(/\s/g,"")) throw Error("Invalid");
+ let i=0;
+ function expr(){let v=term();while(tokens[i]==="+"||tokens[i]==="-"){const op=tokens[i++],r=term();v=op==="+"?v+r:v-r;}return v;}
+ function term(){let v=factor();while(tokens[i]==="*"||tokens[i]==="/"){const op=tokens[i++],r= factor();if(op==="/"&&r===0)throw Error("Zero");v=op==="*"?v*r:v/r;}return v;}
+ function factor(){let v;if(tokens[i]==="+"){i++;v=factor();}else if(tokens[i]==="-"){i++;v=-factor();}else if(tokens[i]==="("){i++;v=expr();if(tokens[i++]!==")")throw Error("Bracket");}else{const t=tokens[i++];if(!t||! /^(?:\d+(?:\.\d*)?|\.\d+)$/.test(t))throw Error("Number");v=Number(t);}while(tokens[i]==="%"){i++;v/=100;}return v;}
+ const result=expr();if(i!==tokens.length||!Number.isFinite(result))throw Error("Invalid");return result;
 }
-
-$("calcKeys").onclick=e=>{
-  const k=e.target.dataset.k;
-  if(!k) return;
-
-  if(k==="C"){
-    calc="0";
-  } else if(k==="back"){
-    calc=calc.length>1 ? calc.slice(0,-1) : "0";
-  } else if(k==="="){
-    try{
-      const result=calculateExpression(calc);
-      calcHistory.unshift(calc+" = "+result);
-      calcHistory=calcHistory.slice(0,50);
-      $("calcHistory").innerHTML=calcHistory.map(escapeHtml).join("<br>");
-      calc=String(Number(result.toFixed(10)));
-    } catch{
-      calc="Error";
-    }
-  } else {
-    calc=calc==="0" || calc==="Error" ? k : calc+k;
-  }
-
-  updateCalc();
+$("calcKeys").onclick=async e=>{
+ const k=e.target.dataset.k;if(!k)return;
+ if(k==="C")calc="0";
+ else if(k==="back")calc=calc.length>1?calc.slice(0,-1):"0";
+ else if(k==="="){
+   if(/^\d{6}$/.test(calc)){
+     if(!currentUser||!masterKey){message("calcLockMsg","पहले App ID Login / Setup करें।");calc="0";updateCalc();return;}
+     const h=await hashPin(calc);
+     if(h===localStorage.getItem("sns_pin_hash")){message("calcLockMsg","Vault खुल गया।");show("dashboard");await renderMedia();calc="0";updateCalc();return;}
+   }
+   try{const result=calculateExpression(calc);calcHistory.unshift(calc+" = "+result);calcHistory=calcHistory.slice(0,50);$("calcHistory").innerHTML=calcHistory.map(escapeHtml).join("<br>");calc=String(Number(result.toFixed(10)));}
+   catch{calc="Error";}
+ } else calc=calc==="0"||calc==="Error"?k:calc+k;
+ updateCalc();
 };
-  
 $("backupNow").onclick=async()=>{try{message("backupMsg","Backup चल रहा है…");const items=await allMedia();for(const it of items){const path=`users/${currentUser.uid}/backup/${it.id}.bin`;await uploadBytes(ref(storage,path),it.blob,{contentType:"application/octet-stream",customMetadata:{name:encodeURIComponent(it.name),type:it.type,folder:encodeURIComponent(it.folder)}});}await setDoc(doc(db,"users",currentUser.uid),{lastBackupAt:Date.now(),backupCount:items.length},{merge:true});message("backupMsg",`${items.length} encrypted files का backup पूरा हुआ।`);}catch(e){message("backupMsg","Backup error: "+e.message);}};
 $("restoreNow").onclick=async()=>{try{message("restoreMsg","Restore चल रहा है…");const listing=await listAll(ref(storage,`users/${currentUser.uid}/backup`));let count=0;for(const f of listing.items){const url=await getDownloadURL(f);const res=await fetch(url);const blob=await res.blob();const meta=await import("https://www.gstatic.com/firebasejs/10.14.1/firebase-storage.js").then(m=>m.getMetadata(f));const name=decodeURIComponent(meta.customMetadata?.name||"restored-file");const type=meta.customMetadata?.type||"application/octet-stream";const folder=decodeURIComponent(meta.customMetadata?.folder||"Restored");await putMedia({id:f.name.replace(/\.bin$/,""),name,type,folder,blob,createdAt:Date.now()});count++;}await renderMedia();message("restoreMsg",`${count} files restore हुईं।`);}catch(e){message("restoreMsg","Restore error: "+e.message);}};
-$("theme").onchange=e=>{const v=e.target.value;document.documentElement.style.setProperty("--purple",v==="blue"?"#005dff":v==="green"?"#00b887":"#8b00ff");};
+$("theme").onchange=e=>{const v=e.target.value;document.documentElement.style.setProperty("--purple",v==="blue"?"#005dff":v==="green"?"#00b887":v==="pink"?"#f000ff":"#8b00ff");};
+async function shareApp(){const url=location.href;try{if(navigator.share)await navigator.share({title:"SNs Security 0.1",text:"SNs Security App link",url});else{await navigator.clipboard.writeText(url);alert("App link copied. अब दूसरे फोन पर भेज दें।");}}catch(e){if(e.name!=="AbortError")alert("Share नहीं हो पाया। इस लिंक को कॉपी करें: "+url);}}
+$("shareApp").onclick=shareApp;$("settingsShare").onclick=shareApp;
+const languageNames={hi:"हिन्दी",en:"English",pa:"ਪੰਜਾਬੀ",bho:"भोजपुरी",ta:"தமிழ்",te:"తెలుగు",kn:"ಕನ್ನಡ",ur:"اردو",zh:"简体中文",mr:"मराठी",bn:"বাংলা"};
+$("language").value=localStorage.getItem("sns_language")||((navigator.language||"hi").toLowerCase().startsWith("en")?"en":"hi");
+$("language").onchange=e=>{localStorage.setItem("sns_language",e.target.value);document.documentElement.lang=e.target.value;$("languageNote").textContent="चुनी गई भाषा: "+languageNames[e.target.value]+". इस build में भाषा चयन सेव होता है; सभी पेजों का पूर्ण अनुवाद अभी शामिल नहीं है।";};
+$("applyWallpaper").onclick=()=>{const f=$("wallpaperFile").files[0];if(!f)return alert("पहले wallpaper image चुनें।");const reader=new FileReader();reader.onload=()=>{document.body.style.backgroundImage=`linear-gradient(#08002099,#020015bb),url(${reader.result})`;document.body.style.backgroundSize="cover";document.body.style.backgroundAttachment="fixed";};reader.readAsDataURL(f);};
+// Always open directly on the calculator lock screen. Account login is available from its button or the gear.
+show("page-calculator");
+
 // Firebase initialization is lazy so the page can show the setup screen before config is entered.
 if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
 </script>
 </body></html>
+
+
+
+
